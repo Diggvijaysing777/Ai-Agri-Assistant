@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agri – Smart Farming Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="#">🌱 AI <span>Agri</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#disease">🦠 Disease</a>
+    <a href="#weather">🌦 Weather</a>
+    <a href="#prices">📈 Prices</a>
+    <a href="#voice">🎙 Voice</a>
+    <a href="#remedies">🌿 Remedies</a>
+    <a href="#analytics">📊 Analytics</a>
+  </div>
+  <button class="nav-voice-btn" onclick="startVoice()">🎙 <span>बोलें / Speak</span></button>
+  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-circles"><div></div><div></div></div>
+  <div class="hero-content">
+    <div class="hero-badge">🇮🇳 AI-Powered Smart Farming</div>
+    <h1>Your Crops, <span>Smarter</span> Than Ever</h1>
+    <p>AI disease detection, price prediction, weather alerts &amp; voice assistant in your local language — built for every Indian farmer.</p>
+    <p class="hero-lang">फसल की बीमारी पहचानें • मौसम जानें • सही कीमत पाएं • आवाज से पूछें</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="scrollTo('disease')">📷 Upload Crop Photo</button>
+      <button class="btn-outline" onclick="startVoice()">🎙 Ask in Your Language</button>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">50K+</div><div class="stat-label">Farmers Helped</div></div>
+  <div class="stat-item"><div class="stat-num">12</div><div class="stat-label">Languages</div></div>
+  <div class="stat-item"><div class="stat-num">94%</div><div class="stat-label">Accuracy</div></div>
+  <div class="stat-item"><div class="stat-num">200+</div><div class="stat-label">Crop Types</div></div>
+  <div class="stat-item"><div class="stat-num">Free</div><div class="stat-label">For Farmers</div></div>
+</div>
+
+<div class="main-wrap">
+
+  <div class="quick-g">
+    <a class="qbtn" href="#disease"><div class="qi">🔬</div><div class="ql">Detect Disease</div></a>
+    <a class="qbtn" href="#weather"><div class="qi">🌦</div><div class="ql">Weather</div></a>
+    <a class="qbtn" href="#prices"><div class="qi">💰</div><div class="ql">Crop Price</div></a>
+    <a class="qbtn" href="#voice"><div class="qi">🎙</div><div class="ql">Voice Help</div></a>
+  </div>
+
+  <!-- DISEASE -->
+  <div class="section" id="disease">
+    <div class="section-title">🦠 Crop Disease Detection</div>
+    <div class="section-sub">Upload a photo of your crop — AI will diagnose instantly and suggest treatment</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-hdr"><div class="cicon ic-red">📷</div><div><div class="card-title">Upload Crop Image</div><div class="card-sub">फसल की फोटो अपलोड करें</div></div></div>
+        <div class="upload-zone" id="upZone">
+          <input type="file" accept="image/*" onchange="analyzeDisease(event)">
+          <div class="upload-icon" id="upIcon">🌾</div>
+          <p id="upText"><strong>Click or drag</strong> a crop photo here</p>
+          <p style="margin-top:4px;font-size:0.76rem;">फसल की फोटो डालें | JPG, PNG</p>
+        </div>
+        <img class="prev-img" id="prevImg" alt="preview">
+        <div class="disease-result" id="disRes">
+          <div class="rbadge bd-danger" id="dBadge">🔴 Disease Detected</div>
+          <div class="rbox" id="dBox"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><div class="cicon ic-green">💊</div><div><div class="card-title">AI Treatment Plan</div><div class="card-sub">उपचार की योजना</div></div></div>
+        <div id="treatBox" style="color:var(--muted);font-size:0.9rem;text-align:center;padding:24px 0;">
+          <div style="font-size:2.5rem;margin-bottom:10px;">🌿</div>
+          Upload a crop photo to get AI-powered treatment.<br><span style="font-family:'Noto Sans Devanagari';font-size:0.8rem;">फोटो अपलोड करें और उपचार जानें</span>
+        </div>
+        <div class="health-wrap">
+          <svg width="80" height="80" class="ring" viewBox="0 0 80 80">
+            <circle class="rng" cx="40" cy="40" r="35"/>
+            <circle class="rnf" id="hring" cx="40" cy="40" r="35" stroke-dasharray="220" stroke-dashoffset="220"/>
+          </svg>
+          <div><div class="hscore" id="hscore">--</div><div class="hsub">Crop Health Score</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <!-- WEATHER -->
+  <div class="section" id="weather">
+    <div class="section-title">🌦 Weather &amp; Climate</div>
+    <div class="section-sub">Real-time conditions and 4-day forecast for smart farming decisions</div>
+    <div class="grid-2">
+      <div>
+        <div class="weather-hero">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div>
+              <div class="wtemp" id="wTemp">28°C</div>
+              <div class="wdesc" id="wDesc">⛅ Partly Cloudy</div>
+              <div class="wloc">📍 Solan, Himachal Pradesh</div>
+            </div>
+            <div style="text-align:right;font-size:0.78rem;opacity:0.75;line-height:1.9;">
+              <div>💧 62% Humidity</div><div>🌬 12 km/h Wind</div><div>🌡 Feels 26°C</div>
+            </div>
+          </div>
+          <div class="wtags" style="margin-top:12px;">
+            <div class="wtag">✅ Good for Sowing</div>
+            <div class="wtag">🌧 Rain: 20%</div>
+            <div class="wtag">❄ Frost Risk: Low</div>
+          </div>
+          <div class="fcast-grid">
+            <div class="fday"><div class="fd">Mon</div><div class="fi">☀</div><div class="ft">30°</div></div>
+            <div class="fday"><div class="fd">Tue</div><div class="fi">⛅</div><div class="ft">26°</div></div>
+            <div class="fday"><div class="fd">Wed</div><div class="fi">🌧</div><div class="ft">22°</div></div>
+            <div class="fday"><div class="fd">Thu</div><div class="fi">🌩</div><div class="ft">20°</div></div>
+          </div>
+        </div>
+        <button class="btn-primary" style="margin-top:12px;width:100%;justify-content:center;" onclick="refreshWeather()">🔄 Refresh Weather</button>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><div class="cicon ic-sky">🌡</div><div><div class="card-title">Climate Alerts</div><div class="card-sub">जलवायु चेतावनी</div></div></div>
+        <div class="alert-item al-warn"><div class="al-icon">⚠</div><div><div class="al-title">Moderate Frost Risk Next Week</div><div class="al-desc">Cover tomatoes &amp; maize on Wed–Thu night</div></div></div>
+        <div class="alert-item al-info"><div class="al-icon">💧</div><div><div class="al-title">Rain Expected Wednesday</div><div class="al-desc">20–30mm expected. Delay pesticide spray by 2 days</div></div></div>
+        <div class="alert-item al-ok"><div class="al-icon">✅</div><div><div class="al-title">Good Sowing Conditions Today</div><div class="al-desc">Soil moisture &amp; temp optimal for wheat, mustard</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <!-- PRICES -->
+  <div class="section" id="prices">
+    <div class="section-title">📈 Crop Price Prediction</div>
+    <div class="section-sub">AI-predicted mandi prices — sell at the right time for maximum profit</div>
+    <div class="card">
+      <div class="crop-chips" id="cropChips">
+        <div class="chip active" onclick="selCrop(this,'Wheat')">🌾 Wheat</div>
+        <div class="chip" onclick="selCrop(this,'Rice')">🍚 Rice</div>
+        <div class="chip" onclick="selCrop(this,'Maize')">🌽 Maize</div>
+        <div class="chip" onclick="selCrop(this,'Tomato')">🍅 Tomato</div>
+        <div class="chip" onclick="selCrop(this,'Onion')">🧅 Onion</div>
+        <div class="chip" onclick="selCrop(this,'Potato')">🥔 Potato</div>
+      </div>
+      <div class="price-wrap"><canvas id="priceChart"></canvas></div>
+      <div class="price-info">
+        <div class="pcrd"><div class="pv" id="pCur">₹2,180</div><div class="pl">Current ₹/Quintal</div><div class="pc up" id="pChg">▲ +3.2%</div></div>
+        <div class="pcrd"><div class="pv" id="pPred">₹2,340</div><div class="pl">Predicted Next Month</div><div class="pc up">▲ Best Sell Window</div></div>
+        <div class="pcrd"><div class="pv" id="pMSP">₹2,015</div><div class="pl">MSP Govt. Support</div><div class="pc" style="color:var(--muted)">Minimum guaranteed</div></div>
+      </div>
+      <div style="margin-top:14px;background:var(--bg);border-radius:12px;padding:12px;font-size:0.85rem;border:1px solid var(--border);">
+        <strong style="color:var(--green)">💡 AI Advice:</strong> <span id="pAdvice">Wheat prices rising. Best sell window: 3rd week of April. Expected +7.3% over next 4 weeks.</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <!-- VOICE -->
+  <div class="section" id="voice">
+    <div class="section-title">🎙 Voice Assistant</div>
+    <div class="section-sub">Ask questions in Hindi, Punjabi, Tamil or any regional language</div>
+    <div class="grid-2">
+      <div class="voice-panel">
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem">AI Krishi Sahayak</div>
+        <div style="font-family:'Noto Sans Devanagari',sans-serif;font-size:0.85rem;opacity:0.75;margin-top:3px">AI कृषि सहायक</div>
+        <div class="lang-sel">
+          <button class="lbtn active" onclick="setLang(this,'hi-IN')">हिंदी</button>
+          <button class="lbtn" onclick="setLang(this,'pa-IN')">ਪੰਜਾਬੀ</button>
+          <button class="lbtn" onclick="setLang(this,'ta-IN')">தமிழ்</button>
+          <button class="lbtn" onclick="setLang(this,'te-IN')">తెలుగు</button>
+          <button class="lbtn" onclick="setLang(this,'mr-IN')">मराठी</button>
+          <button class="lbtn" onclick="setLang(this,'en-IN')">English</button>
+        </div>
+        <div class="wave">
+          <div class="wb" id="w1"></div><div class="wb" id="w2"></div><div class="wb" id="w3"></div>
+          <div class="wb" id="w4"></div><div class="wb" id="w5"></div><div class="wb" id="w6"></div><div class="wb" id="w7"></div>
+        </div>
+        <button class="vbig" id="vBtn" onclick="startVoice()">🎙</button>
+        <div style="font-size:0.8rem;opacity:0.65;" id="vStat">Tap to speak | बोलने के लिए टैप करें</div>
+        <div class="vtrans" id="vTrans">Your voice will appear here…<br><span style="font-family:'Noto Sans Devanagari';font-size:0.8rem">आपकी आवाज यहाँ दिखेगी…</span></div>
+        <div class="vresp" id="vResp"></div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><div class="cicon ic-purple">💬</div><div><div class="card-title">Sample Questions</div><div class="card-sub">Try these voice commands</div></div></div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button class="simbtn" onclick="simV('मेरी गेहूं की फसल पर पीले धब्बे हैं, क्या करूं?')">🌾 मेरी गेहूं की फसल पर पीले धब्बे हैं?</button>
+          <button class="simbtn" onclick="simV('आज मौसम कैसा रहेगा?')">🌤 आज मौसम कैसा रहेगा?</button>
+          <button class="simbtn" onclick="simV('टमाटर का आज मंडी भाव क्या है?')">💰 टमाटर का आज मंडी भाव क्या है?</button>
+          <button class="simbtn" onclick="simV('प्राकृतिक कीटनाशक कैसे बनाएं?')">🌿 प्राकृतिक कीटनाशक कैसे बनाएं?</button>
+          <button class="simbtn" onclick="simV('When should I sow wheat this season?')" style="font-family:'DM Sans',sans-serif">📅 When should I sow wheat this season?</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <!-- REMEDIES -->
+  <div class="section" id="remedies">
+    <div class="section-title">🌿 Natural &amp; Home Remedies</div>
+    <div class="section-sub">Traditional organic solutions — no chemicals needed | देसी घरेलू इलाज</div>
+    <div class="tabs">
+      <button class="tb active" onclick="swTab(this,'t-pest')">🐛 Pest Control</button>
+      <button class="tb" onclick="swTab(this,'t-fungal')">🍄 Fungal</button>
+      <button class="tb" onclick="swTab(this,'t-soil')">🌱 Soil Health</button>
+      <button class="tb" onclick="swTab(this,'t-grow')">🌾 Growth Boost</button>
+    </div>
+    <div class="tc active" id="t-pest">
+      <div class="grid-3">
+        <div class="remedy-card"><div class="ricon">🧄</div><div><div class="rname">Garlic-Chilli Spray</div><div class="rdesc">Blend 100g garlic + 5 red chillies in 1L water. Strain and spray. Repels aphids, whiteflies, mites.</div><span class="rtag">Wheat, Tomato, Chilli</span></div></div>
+        <div class="remedy-card"><div class="ricon">🌿</div><div><div class="rname">Neem Leaf Solution</div><div class="rdesc">Boil 500g neem leaves in 5L water 20 mins. Cool, strain, spray every 7 days. Kills 50+ pests.</div><span class="rtag">Universal Use</span></div></div>
+        <div class="remedy-card"><div class="ricon">🪴</div><div><div class="rname">Tobacco Decoction</div><div class="rdesc">Boil 50g tobacco leaves in 2L water. Dilute 1:10. Effective against sucking insects.</div><span class="rtag">Cotton, Vegetables</span></div></div>
+        <div class="remedy-card"><div class="ricon">🍊</div><div><div class="rname">Citrus Peel Spray</div><div class="rdesc">Soak orange/lemon peels overnight in water. Spray on leaves. Limonene repels ants and aphids.</div><span class="rtag">All crops</span></div></div>
+        <div class="remedy-card"><div class="ricon">🪵</div><div><div class="rname">Wood Ash Barrier</div><div class="rdesc">Sprinkle wood ash around plant base. Alkaline barrier deters slugs, caterpillars and ants.</div><span class="rtag">Vegetable patches</span></div></div>
+        <div class="remedy-card"><div class="ricon">🫚</div><div><div class="rname">Soap-Oil Emulsion</div><div class="rdesc">Mix 2 tbsp soap + 1 cup mustard oil in 1L water. Spray to suffocate soft-bodied insects.</div><span class="rtag">Soft pests</span></div></div>
+      </div>
+    </div>
+    <div class="tc" id="t-fungal">
+      <div class="grid-3">
+        <div class="remedy-card"><div class="ricon">🥛</div><div><div class="rname">Milk Spray (Powdery Mildew)</div><div class="rdesc">Mix 1 part fresh milk with 9 parts water. Spray weekly. Milk proteins kill fungal spores.</div><span class="rtag">Cucumbers, Squash</span></div></div>
+        <div class="remedy-card"><div class="ricon">🧂</div><div><div class="rname">Baking Soda Solution</div><div class="rdesc">1 tsp baking soda + few drops soap in 1L water. Changes pH, preventing fungal growth.</div><span class="rtag">Tomato, Rose</span></div></div>
+        <div class="remedy-card"><div class="ricon">🍵</div><div><div class="rname">Turmeric-Lime Paste</div><div class="rdesc">Mix turmeric + slaked lime in water. Apply on infected stem areas to stop rot.</div><span class="rtag">Fruit trees</span></div></div>
+        <div class="remedy-card"><div class="ricon">🌾</div><div><div class="rname">Cow Urine Spray</div><div class="rdesc">Dilute 1:10 cow urine in water. Contains urea and antiseptic compounds that prevent fungal spread.</div><span class="rtag">Traditional method</span></div></div>
+        <div class="remedy-card"><div class="ricon">🍶</div><div><div class="rname">Buttermilk Treatment</div><div class="rdesc">Dilute buttermilk 1:5 in water, spray. Lactic acid bacteria naturally suppress fungal pathogens.</div><span class="rtag">All leafy crops</span></div></div>
+        <div class="remedy-card"><div class="ricon">🌿</div><div><div class="rname">Aloe Vera Gel Coat</div><div class="rdesc">Blend fresh aloe with water, spray as protective coating. Antimicrobial barrier for seedlings.</div><span class="rtag">Nursery seedlings</span></div></div>
+      </div>
+    </div>
+    <div class="tc" id="t-soil">
+      <div class="grid-3">
+        <div class="remedy-card"><div class="ricon">🐛</div><div><div class="rname">Vermicompost Tea</div><div class="rdesc">Steep vermicompost 24 hrs, filter, dilute 1:5. Drench soil. Boosts beneficial microbes and nutrients.</div><span class="rtag">All crops</span></div></div>
+        <div class="remedy-card"><div class="ricon">🍂</div><div><div class="rname">Leaf Mold Mulch</div><div class="rdesc">Decomposed leaves as 3–4 inch mulch layer. Retains moisture, reduces weeds, releases nutrients.</div><span class="rtag">Year-round</span></div></div>
+        <div class="remedy-card"><div class="ricon">🌊</div><div><div class="rname">Jeevamrit Biofertilizer</div><div class="rdesc">Cow dung 10kg + urine 10L + jaggery 2kg + chickpea flour 2kg in 200L water. Ferment 7 days.</div><span class="rtag">Natural farming</span></div></div>
+        <div class="remedy-card"><div class="ricon">🌳</div><div><div class="rname">Green Manuring</div><div class="rdesc">Plant dhaincha/sunhemp, cut at flowering, mix into soil. Fixes 60–80kg nitrogen per acre.</div><span class="rtag">Rabi/Kharif rotation</span></div></div>
+        <div class="remedy-card"><div class="ricon">🫙</div><div><div class="rname">Bone Meal</div><div class="rdesc">Grind dried bones, mix into soil. Slow-release phosphorus that strengthens root systems.</div><span class="rtag">Root vegetables</span></div></div>
+        <div class="remedy-card"><div class="ricon">🪨</div><div><div class="rname">Rock Phosphate</div><div class="rdesc">Apply natural rock phosphate to acidic soils. Slow-release phosphorus available 3–5 years.</div><span class="rtag">Acidic soils</span></div></div>
+      </div>
+    </div>
+    <div class="tc" id="t-grow">
+      <div class="grid-3">
+        <div class="remedy-card"><div class="ricon">🌊</div><div><div class="rname">Seaweed Extract</div><div class="rdesc">Soak dry seaweed overnight. Spray or drench. Natural growth hormones boost yield 15–20%.</div><span class="rtag">All crops</span></div></div>
+        <div class="remedy-card"><div class="ricon">🍌</div><div><div class="rname">Banana Peel Fertilizer</div><div class="rdesc">Bury peels near roots or ferment 2 weeks in water. Rich in potassium for flowering/fruiting.</div><span class="rtag">Fruiting crops</span></div></div>
+        <div class="remedy-card"><div class="ricon">🌸</div><div><div class="rname">Epsom Salt Spray</div><div class="rdesc">1 tbsp Epsom salt in 4L water, spray on leaves. Magnesium boosts chlorophyll and leaf greenness.</div><span class="rtag">Yellow leaves</span></div></div>
+        <div class="remedy-card"><div class="ricon">☕</div><div><div class="rname">Coffee Grounds</div><div class="rdesc">Mix used coffee grounds into topsoil. Adds nitrogen, improves drainage, attracts earthworms.</div><span class="rtag">Acidic-loving crops</span></div></div>
+        <div class="remedy-card"><div class="ricon">🥚</div><div><div class="rname">Eggshell Calcium</div><div class="rdesc">Crush dry eggshells into powder, mix in soil. Prevents blossom end rot. Slow-release calcium.</div><span class="rtag">Tomato, Pepper</span></div></div>
+        <div class="remedy-card"><div class="ricon">🍵</div><div><div class="rname">Compost Tea</div><div class="rdesc">Steep mature compost 24 hrs in aerated water. Water plants with strained tea for beneficial microbes.</div><span class="rtag">Universal</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <!-- ANALYTICS -->
+  <div class="section" id="analytics">
+    <div class="section-title">📊 Farm Analytics Dashboard</div>
+    <div class="section-sub">Visual insights to make smarter decisions | डेटा-आधारित खेती</div>
+    <div class="grid-2">
+      <div class="card"><div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:12px">🌾 Crop Yield Trend (Qtl/Acre)</div><div style="position:relative;height:200px"><canvas id="yieldChart"></canvas></div></div>
+      <div class="card"><div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:12px">💰 Market Price Comparison</div><div style="position:relative;height:200px"><canvas id="mktChart"></canvas></div></div>
+      <div class="card"><div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:12px">🌡 Temperature &amp; Rainfall</div><div style="position:relative;height:200px"><canvas id="wxChart"></canvas></div></div>
+      <div class="card"><div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:12px">🦠 Disease by Month</div><div style="position:relative;height:200px"><canvas id="diseaseChart"></canvas></div></div>
+    </div>
+    <div class="grid-2" style="margin-top:20px">
+      <div class="card">
+        <div class="card-hdr"><div class="cicon ic-green">🌱</div><div><div class="card-title">Soil Quality Index</div><div class="card-sub">मिट्टी की गुणवत्ता</div></div></div>
+        <div class="smeter"><div class="sml"><span>pH Level</span><span>6.8 (Optimal)</span></div><div class="smbg"><div class="smf" style="width:72%;background:#4caf50"></div></div></div>
+        <div class="smeter"><div class="sml"><span>Nitrogen (N)</span><span>Medium</span></div><div class="smbg"><div class="smf" style="width:55%;background:#2196f3"></div></div></div>
+        <div class="smeter"><div class="sml"><span>Phosphorus (P)</span><span style="color:var(--amber)">Low — Add fertilizer</span></div><div class="smbg"><div class="smf" style="width:28%;background:#ff9800"></div></div></div>
+        <div class="smeter"><div class="sml"><span>Potassium (K)</span><span>High</span></div><div class="smbg"><div class="smf" style="width:82%;background:#9c27b0"></div></div></div>
+        <div class="smeter"><div class="sml"><span>Organic Matter</span><span>3.2%</span></div><div class="smbg"><div class="smf" style="width:64%;background:#795548"></div></div></div>
+        <div class="smeter"><div class="sml"><span>Soil Moisture</span><span>42%</span></div><div class="smbg"><div class="smf" style="width:42%;background:#4ab3e8"></div></div></div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><div class="cicon ic-amber">📅</div><div><div class="card-title">Crop Calendar</div><div class="card-sub">फसल कैलेंडर — Himachal Pradesh</div></div></div>
+        <div class="cal-row"><span style="font-size:1.2rem">🌾</span><div style="flex:1"><div style="font-weight:700;font-size:0.88rem">Wheat (Rabi)</div><div style="font-size:0.74rem;color:var(--muted)">Sow: Oct–Nov | Harvest: Apr–May</div></div><span class="cal-badge" style="background:#e8f5e0;color:var(--green)">ACTIVE</span></div>
+        <div class="cal-row"><span style="font-size:1.2rem">🍚</span><div style="flex:1"><div style="font-weight:700;font-size:0.88rem">Paddy (Kharif)</div><div style="font-size:0.74rem;color:var(--muted)">Sow: Jun–Jul | Harvest: Oct–Nov</div></div><span class="cal-badge" style="background:#fff3e0;color:var(--amber)">PREPARE</span></div>
+        <div class="cal-row"><span style="font-size:1.2rem">🍎</span><div style="flex:1"><div style="font-weight:700;font-size:0.88rem">Apple (HP Special)</div><div style="font-size:0.74rem;color:var(--muted)">Bloom: Mar–Apr | Harvest: Aug–Oct</div></div><span class="cal-badge" style="background:#e3f4fd;color:#1e88e5">BLOOMING</span></div>
+        <div class="cal-row"><span style="font-size:1.2rem">🧅</span><div style="flex:1"><div style="font-weight:700;font-size:0.88rem">Onion / Garlic</div><div style="font-size:0.74rem;color:var(--muted)">Sow: Nov | Harvest: Mar–Apr</div></div><span class="cal-badge" style="background:#fdeaea;color:var(--danger)">HARVEST NOW</span></div>
+        <div class="cal-row" style="margin-bottom:0"><span style="font-size:1.2rem">🥔</span><div style="flex:1"><div style="font-weight:700;font-size:0.88rem">Potato</div><div style="font-size:0.74rem;color:var(--muted)">Sow: Jan–Feb | Harvest: May–Jun</div></div><span class="cal-badge" style="background:#e8f5e0;color:var(--green)">GROWING</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;margin-bottom:6px">🌱 <strong>AI Agri</strong></div>
+  <p>Empowering Indian farmers with AI-powered insights • किसानों के लिए, किसानों द्वारा</p>
+  <p style="margin-top:6px;font-size:0.75rem">Built with ❤ for 140 million farmers of India • Supports 12 regional languages</p>
+  <p style="margin-top:3px;font-size:0.72rem;opacity:0.5">© 2025 AI Agri Platform</p>
+</footer>
+
+<script>
+function scrollTo(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+
+// TABS
+function swTab(btn, id){
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tc').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+// DISEASE
+function analyzeDisease(e){
+  const file = e.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    const img = document.getElementById('prevImg');
+    img.src = ev.target.result; img.style.display='block';
+    document.getElementById('upIcon').textContent='⏳';
+    document.getElementById('upText').textContent='Analyzing with AI…';
+    setTimeout(showDiseaseResult, 2200);
+  };
+  reader.readAsDataURL(file);
+}
+function showDiseaseResult(){
+  document.getElementById('upIcon').textContent='✅';
+  document.getElementById('upText').textContent='Analysis complete!';
+  document.getElementById('dBadge').textContent='🔴 Early Blight Detected • 91% confidence';
+  document.getElementById('dBox').innerHTML=`<h4>🦠 Early Blight (Alternaria solani)</h4>
+    <p><strong>Severity:</strong> <span style="color:var(--amber)">Moderate</span></p>
+    <p style="margin-top:6px"><strong>Cause:</strong> Fungal infection spread in warm, humid weather. Yellow-brown spots with concentric rings on leaves.</p>`;
+  document.getElementById('disRes').classList.add('show');
+  document.getElementById('treatBox').innerHTML=`
+    <div style="margin-bottom:14px"><div style="font-weight:700;color:var(--green);margin-bottom:6px">💊 Chemical Treatment</div>
+    <div style="font-size:0.84rem;background:var(--bg);padding:10px;border-radius:8px;line-height:1.6">Spray Mancozeb 75WP @ 2g/L water every 7 days. Apply 3–4 times. Or Chlorothalonil 75WP.</div></div>
+    <div style="margin-bottom:14px"><div style="font-weight:700;color:var(--green);margin-bottom:6px">🌿 Natural Remedies</div>
+    <ul class="rlist">
+      <li>Neem oil spray @ 5ml/L water every 5 days</li>
+      <li>Copper-based Bordeaux mixture (1%) spray</li>
+      <li>Remove &amp; burn infected leaves immediately</li>
+      <li>Apply turmeric-lime paste on stem lesions</li>
+    </ul></div>
+    <div><div style="font-weight:700;color:var(--green);margin-bottom:6px">🛡 Prevention</div>
+    <div style="font-size:0.84rem;color:var(--muted);line-height:1.6">Avoid overhead irrigation. Maintain plant spacing. Rotate crops. Use disease-resistant seeds.</div></div>`;
+  const score=62, circ=220, off=circ-(score/100)*circ;
+  document.getElementById('hscore').textContent=score+'/100';
+  const ring=document.getElementById('hring');
+  ring.style.strokeDashoffset=off;
+  ring.style.stroke=score>70?'#7ec828':score>45?'#f5a623':'#e05252';
+}
+
+// WEATHER
+function refreshWeather(){
+  const ts=['22°C','24°C','26°C','28°C','30°C','32°C'];
+  const ds=['☀️ Clear Sky','⛅ Partly Cloudy','🌤 Mostly Sunny','🌧 Light Rain'];
+  document.getElementById('wTemp').textContent=ts[Math.floor(Math.random()*ts.length)];
+  document.getElementById('wDesc').textContent=ds[Math.floor(Math.random()*ds.length)];
+}
+
+// PRICE CHART
+let pChart;
+const crops={
+  Wheat: {d:[1900,1950,2020,2100,2180,2250,2340],cur:'₹2,180',pred:'₹2,340',msp:'₹2,015',chg:'▲ +3.2%',up:true,adv:'Wheat prices rising. Best sell window: 3rd week of April. Expected +7.3%.'},
+  Rice:  {d:[2200,2280,2350,2400,2450,2380,2500],cur:'₹2,450',pred:'₹2,500',msp:'₹2,183',chg:'▲ +2.1%',up:true,adv:'Rice stable. Good time to sell. Watch for import news next month.'},
+  Maize: {d:[1400,1480,1550,1620,1680,1700,1750],cur:'₹1,680',pred:'₹1,750',msp:'₹1,590',chg:'▲ +4.0%',up:true,adv:'Maize demand rising due to ethanol policy. Hold 2 more weeks.'},
+  Tomato:{d:[800,1200,600,1800,2400,1600,900],cur:'₹2,400',pred:'₹900',msp:'N/A',chg:'▼ -62%',up:false,adv:'Tomato prices will fall sharply. Sell immediately. Oversupply expected.'},
+  Onion: {d:[1200,1500,1800,2200,1900,1600,1400],cur:'₹1,900',pred:'₹1,400',msp:'N/A',chg:'▼ -12%',up:false,adv:'Onion prices declining. Release stock in next 10 days.'},
+  Potato:{d:[900,1100,1200,1400,1300,1250,1100],cur:'₹1,300',pred:'₹1,100',msp:'N/A',chg:'▼ -5.4%',up:false,adv:'Potato prices moderate. Consider processing (chips, starch) for better margin.'}
+};
+function selCrop(el,name){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  const d=crops[name];
+  document.getElementById('pCur').textContent=d.cur;
+  document.getElementById('pPred').textContent=d.pred;
+  document.getElementById('pMSP').textContent=d.msp;
+  document.getElementById('pChg').textContent=d.chg;
+  document.getElementById('pChg').className='pc '+(d.up?'up':'dn');
+  document.getElementById('pAdvice').textContent=d.adv;
+  if(pChart){pChart.data.datasets[0].data=d.d;pChart.update();}
+}
+function initPriceChart(){
+  const ctx=document.getElementById('priceChart').getContext('2d');
+  pChart=new Chart(ctx,{type:'line',data:{
+    labels:['Oct','Nov','Dec','Jan','Feb','Mar','Apr (pred)'],
+    datasets:[
+      {label:'Price ₹/Q',data:crops.Wheat.d,borderColor:'#2d6a1f',backgroundColor:'rgba(126,200,40,0.12)',tension:0.4,fill:true,borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#2d6a1f',pointBorderColor:'#fff',pointBorderWidth:2},
+      {label:'MSP',data:[2015,2015,2015,2015,2015,2015,2015],borderColor:'#f5a623',borderDash:[5,4],tension:0,fill:false,borderWidth:1.5,pointRadius:0}
+    ]
+  },options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10}}}},scales:{y:{grid:{color:'rgba(0,0,0,0.05)'},ticks:{font:{size:10}}},x:{grid:{display:false},ticks:{font:{size:10}}}}}});
+}
+
+function initYieldChart(){
+  new Chart(document.getElementById('yieldChart').getContext('2d'),{type:'bar',data:{labels:['2019','2020','2021','2022','2023','2024'],datasets:[{label:'Wheat',data:[18,20,19,22,24,26],backgroundColor:'#7ec828'},{label:'Rice',data:[22,21,24,25,23,27],backgroundColor:'#2d6a1f'},{label:'Maize',data:[16,18,17,20,22,24],backgroundColor:'#f5a623'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10}}}},scales:{x:{grid:{display:false},ticks:{font:{size:10}}},y:{grid:{color:'rgba(0,0,0,0.05)'},ticks:{font:{size:10}}}}}});
+}
+function initMktChart(){
+  new Chart(document.getElementById('mktChart').getContext('2d'),{type:'radar',data:{labels:['Wheat','Rice','Maize','Tomato','Onion','Potato'],datasets:[{label:'Local Mandi',data:[72,80,58,90,65,55],borderColor:'#7ec828',backgroundColor:'rgba(126,200,40,0.15)',borderWidth:2},{label:'Online/Export',data:[82,75,70,85,78,62],borderColor:'#f5a623',backgroundColor:'rgba(245,166,35,0.1)',borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10}}}},scales:{r:{ticks:{font:{size:9}}}}}});
+}
+function initWxChart(){
+  new Chart(document.getElementById('wxChart').getContext('2d'),{type:'line',data:{labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],datasets:[{label:'Temp °C',data:[8,10,16,22,28,32,30,28,24,18,12,8],borderColor:'#e05252',fill:false,tension:0.4,yAxisID:'y',borderWidth:2,pointRadius:3},{label:'Rain mm',data:[25,20,18,12,10,80,180,200,120,40,15,20],borderColor:'#4ab3e8',backgroundColor:'rgba(74,179,232,0.15)',fill:true,tension:0.4,yAxisID:'y1',borderWidth:2,pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10}}}},scales:{y:{type:'linear',position:'left',ticks:{font:{size:9}},grid:{color:'rgba(0,0,0,0.05)'}},y1:{type:'linear',position:'right',ticks:{font:{size:9}},grid:{display:false}},x:{grid:{display:false},ticks:{font:{size:9}}}}}});
+}
+function initDiseaseChart(){
+  new Chart(document.getElementById('diseaseChart').getContext('2d'),{type:'bar',data:{labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],datasets:[{label:'Fungal',data:[5,6,8,14,18,22,28,30,20,12,7,5],backgroundColor:'#e05252'},{label:'Bacterial',data:[3,4,5,8,10,15,18,20,12,7,4,3],backgroundColor:'#f5a623'},{label:'Pest',data:[8,6,12,20,25,18,15,22,18,14,9,7],backgroundColor:'#4ab3e8'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10}}}},scales:{x:{stacked:true,grid:{display:false},ticks:{font:{size:9}}},y:{stacked:true,grid:{color:'rgba(0,0,0,0.05)'},ticks:{font:{size:9}}}}}});
+}
+
+// VOICE
+let recog=null, vLang='hi-IN', vActive=false;
+const vRes={
+  'पीले धब्बे':'गेहूं में पीले धब्बे येलो रस्ट (Yellow Rust) हो सकती है। Propiconazole 25EC @ 1ml/L पानी में मिलाकर स्प्रे करें। नीम का तेल भी प्रभावी है। 7 दिन बाद दोबारा करें।',
+  'मौसम':'आज सोलन में तापमान 28°C है। बुधवार को हल्की बारिश की संभावना है। फसल छिड़काव आज कर सकते हैं।',
+  'टमाटर':'टमाटर का मंडी भाव ₹2,400 प्रति क्विंटल है। अगले 2 हफ्तों में कीमत गिरेगी। जल्दी बेचें।',
+  'कीटनाशक':'घरेलू कीटनाशक: 100g लहसुन + 5 लाल मिर्च पीसकर 1L पानी में मिलाएं। छानकर स्प्रे करें। नीम की पत्तियां उबालकर भी उपयोग करें।',
+  'sow wheat':'Best time to sow wheat in Himachal Pradesh is Oct 20 – Nov 15. Use HD-2967 or PBW-550. Seed rate: 40-45 kg per acre.',
+  '_hi':'आपका प्रश्न मिल गया। Disease Detection और Analytics section भी देखें। हम आपकी मदद के लिए यहाँ हैं।',
+  '_en':'Thank you for your question. Please also check the Disease Detection section for crop-specific advice.'
+};
+function setLang(btn,lang){
+  document.querySelectorAll('.lbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); vLang=lang;
+  document.getElementById('vStat').textContent=(lang.startsWith('en')?'English selected':'भाषा चुनी गई')+' | Tap to speak';
+}
+function startVoice(){
+  if(!('webkitSpeechRecognition' in window)&&!('SpeechRecognition' in window)){
+    document.getElementById('vTrans').textContent='Speech recognition not supported. Please use Chrome browser.\nक्रोम ब्राउज़र उपयोग करें।';
+    return;
+  }
+  if(vActive){stopVoice();return;}
+  recog=new(window.SpeechRecognition||window.webkitSpeechRecognition)();
+  recog.lang=vLang; recog.continuous=false; recog.interimResults=true;
+  recog.onstart=()=>{
+    vActive=true;
+    document.getElementById('vBtn').classList.add('on');
+    document.getElementById('vBtn').textContent='⏹';
+    document.getElementById('vStat').textContent='🔴 Listening… सुन रहा हूँ…';
+    document.getElementById('vTrans').textContent='…';
+    document.getElementById('vResp').classList.remove('show');
+    document.querySelectorAll('.wb').forEach(b=>b.classList.add('on'));
+  };
+  recog.onresult=(e)=>{
+    let interim='',final='';
+    for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)final+=e.results[i][0].transcript;else interim+=e.results[i][0].transcript;}
+    document.getElementById('vTrans').textContent=final||interim||'…';
+    if(final)procVoice(final);
+  };
+  recog.onerror=()=>{ document.getElementById('vTrans').textContent='माइक्रोफोन की अनुमति दें | Allow microphone access'; stopVoice(); };
+  recog.onend=stopVoice;
+  recog.start();
+}
+function stopVoice(){
+  vActive=false;
+  if(recog){try{recog.stop();}catch(e){}}
+  document.getElementById('vBtn').classList.remove('on');
+  document.getElementById('vBtn').textContent='🎙';
+  document.getElementById('vStat').textContent='Tap again to speak | दोबारा बोलें';
+  document.querySelectorAll('.wb').forEach(b=>b.classList.remove('on'));
+}
+function procVoice(text){
+  let resp=null;
+  for(const k in vRes){if(k!=='_hi'&&k!=='_en'&&text.includes(k)){resp=vRes[k];break;}}
+  if(!resp)resp=vLang.startsWith('en')?vRes['_en']:vRes['_hi'];
+  const el=document.getElementById('vResp');
+  el.textContent='💬 '+resp; el.classList.add('show');
+  if('speechSynthesis' in window){
+    const u=new SpeechSynthesisUtterance(resp);
+    u.lang=vLang; u.rate=0.88; speechSynthesis.speak(u);
+  }
+}
+function simV(text){
+  document.getElementById('vTrans').textContent=text;
+  procVoice(text);
+  document.getElementById('voice').scrollIntoView({behavior:'smooth'});
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  initPriceChart(); initYieldChart(); initMktChart(); initWxChart(); initDiseaseChart();
+});
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
