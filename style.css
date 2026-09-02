@@ -2287,3 +2287,1727 @@ button, input, select, textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   PREMIUM AGRITECH VISUAL ENHANCEMENTS
+   Living Digital Farm Atmosphere System
+   ========================================================================== */
+
+/* ---- Enhanced Body Background with Organic Gradient Layers ---- */
+body {
+  background:
+    radial-gradient(ellipse at 15% 5%, rgba(46, 125, 50, 0.07) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 25%, rgba(217, 119, 6, 0.045) 0%, transparent 45%),
+    radial-gradient(ellipse at 45% 65%, rgba(2, 132, 199, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 5% 85%, rgba(46, 125, 50, 0.05) 0%, transparent 40%),
+    radial-gradient(ellipse at 90% 80%, rgba(245, 158, 11, 0.03) 0%, transparent 40%),
+    var(--bg-canvas);
+}
+
+/* ---- Organic Background Blobs (Fixed, Blurred, Ambient) ---- */
+.organic-blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+.organic-blob-1 {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(46, 125, 50, 0.13) 0%, transparent 70%);
+  top: -120px;
+  left: -180px;
+  animation: blobDrift1 22s ease-in-out infinite;
+}
+
+.organic-blob-2 {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(217, 119, 6, 0.09) 0%, transparent 70%);
+  top: 35%;
+  right: -140px;
+  animation: blobDrift2 28s ease-in-out infinite;
+}
+
+.organic-blob-3 {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(2, 132, 199, 0.07) 0%, transparent 70%);
+  bottom: 8%;
+  left: 15%;
+  animation: blobDrift3 24s ease-in-out infinite;
+}
+
+.organic-blob-4 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(46, 125, 50, 0.08) 0%, transparent 70%);
+  top: 60%;
+  left: 60%;
+  animation: blobDrift1 26s ease-in-out infinite reverse;
+}
+
+@keyframes blobDrift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(50px, 35px) scale(1.08); }
+  50% { transform: translate(20px, 60px) scale(0.95); }
+  75% { transform: translate(-30px, 40px) scale(1.04); }
+}
+
+@keyframes blobDrift2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-40px, -50px) scale(1.06); }
+  50% { transform: translate(25px, -30px) scale(0.92); }
+  75% { transform: translate(-20px, 20px) scale(1.03); }
+}
+
+@keyframes blobDrift3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(35px, -25px) scale(1.1); }
+  50% { transform: translate(-45px, 35px) scale(0.9); }
+  75% { transform: translate(15px, -40px) scale(1.05); }
+}
+
+/* ---- Floating Nature Container (JS-Driven Leaves) ---- */
+.floating-nature-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.floating-nature-leaf {
+  position: absolute;
+  bottom: -40px;
+  opacity: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+/* ---- Section Background Variants ---- */
+.section-bg-dark-green {
+  background:
+    radial-gradient(circle at 15% 25%, rgba(46, 125, 50, 0.15) 0%, transparent 55%),
+    radial-gradient(circle at 85% 75%, rgba(217, 119, 6, 0.08) 0%, transparent 50%),
+    linear-gradient(175deg, #040c06 0%, #0c2214 40%, #112d1b 100%);
+  color: #fff;
+  padding: 52px 28px;
+  margin: 0 -24px;
+  border-radius: var(--radius-xl);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.section-bg-dark-green * {
+  color: inherit;
+}
+
+.section-bg-dark-green h2,
+.section-bg-dark-green h3,
+.section-bg-dark-green .risk-type,
+.section-bg-dark-green .risk-factor-title {
+  color: #fff;
+}
+
+.section-bg-dark-green p,
+.section-bg-dark-green .risk-reason-text {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.section-bg-dark-green .risk-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.section-bg-dark-green .risk-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.section-bg-dark-green .risk-action-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.section-bg-dark-green .risk-action-btn:hover {
+  background: rgba(46, 125, 50, 0.3);
+  border-color: var(--leaf-500);
+}
+
+.section-bg-dark-green .risk-action-detail {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.9);
+  border-left-color: var(--leaf-400);
+}
+
+.section-bg-dark-green .risk-badge.rb-high {
+  background: rgba(220, 38, 38, 0.2);
+  color: #fca5a5;
+}
+
+.section-bg-dark-green .risk-badge.rb-medium {
+  background: rgba(217, 119, 6, 0.2);
+  color: #fcd34d;
+}
+
+.section-bg-dark-green .risk-badge.rb-good {
+  background: rgba(46, 125, 50, 0.2);
+  color: #86efac;
+}
+
+.section-bg-dark-green .section-tag {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.section-bg-dark-green .section-title-wrap h2 {
+  color: #fff;
+}
+
+.section-bg-dark-green .section-title-wrap h2 svg {
+  color: var(--leaf-400);
+}
+
+.section-bg-dark-green .section-title-wrap p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.section-bg-dark-green .organic-blob {
+  display: none;
+}
+
+/* Dark section floating accent glow */
+.section-bg-dark-green::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: 10%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(74, 222, 128, 0.1), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: sunlightGlow 12s ease-in-out infinite;
+}
+
+.section-bg-dark-green::after {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  left: 8%;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.08), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: sunlightGlow 15s ease-in-out infinite 3s;
+}
+
+/* ---- Section Sky Blue (Weather) ---- */
+.section-bg-sky {
+  background:
+    radial-gradient(circle at 25% 15%, rgba(2, 132, 199, 0.08) 0%, transparent 55%),
+    radial-gradient(circle at 75% 85%, rgba(46, 125, 50, 0.04) 0%, transparent 50%),
+    linear-gradient(180deg, #e8f4fd 0%, #f0f8ff 40%, var(--bg-canvas) 100%);
+  padding: 52px 28px;
+  margin: 0 -24px;
+  border-radius: var(--radius-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---- Section Warm Harvest (Market) ---- */
+.section-bg-warm {
+  background:
+    radial-gradient(circle at 55% 15%, rgba(217, 119, 6, 0.07) 0%, transparent 50%),
+    radial-gradient(circle at 15% 85%, rgba(46, 125, 50, 0.04) 0%, transparent 50%),
+    linear-gradient(180deg, #fffdf5 0%, #fef3c7 35%, var(--bg-canvas) 100%);
+  padding: 52px 28px;
+  margin: 0 -24px;
+  border-radius: var(--radius-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---- Card Variants ---- */
+.card-dark-green {
+  background: linear-gradient(160deg, #07160c 0%, #112d1b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  box-shadow: 0 12px 40px rgba(4, 12, 6, 0.4);
+}
+
+.card-dark-green h3,
+.card-dark-green .card-ui-title h3 {
+  color: #fff;
+}
+
+.card-dark-green p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.card-dark-green .card-ui-header {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.card-glass {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px rgba(8, 20, 10, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.card-image-backdrop {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-image-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.06;
+  z-index: 0;
+  transition: opacity 0.5s ease;
+}
+
+.card-image-backdrop:hover::before {
+  opacity: 0.1;
+}
+
+.card-image-backdrop > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Weather Atmospheric Clouds ---- */
+.weather-cloud {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.12;
+  font-size: 2.5rem;
+}
+
+.weather-cloud-1 {
+  top: 8%;
+  animation: cloudFloat1 18s ease-in-out infinite;
+}
+
+.weather-cloud-2 {
+  top: 25%;
+  animation: cloudFloat2 22s ease-in-out infinite 4s;
+  font-size: 2rem;
+}
+
+.weather-cloud-3 {
+  top: 55%;
+  animation: cloudFloat1 20s ease-in-out infinite 8s;
+  font-size: 1.8rem;
+}
+
+@keyframes cloudFloat1 {
+  0% { transform: translateX(-60px); opacity: 0; }
+  10% { opacity: 0.12; }
+  90% { opacity: 0.12; }
+  100% { transform: translateX(calc(100% + 60px)); opacity: 0; }
+}
+
+@keyframes cloudFloat2 {
+  0% { transform: translateX(calc(100% + 40px)); opacity: 0; }
+  10% { opacity: 0.1; }
+  90% { opacity: 0.1; }
+  100% { transform: translateX(-80px); opacity: 0; }
+}
+
+/* ---- Rain Effect (for weather section) ---- */
+.rain-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.rain-container.active {
+  opacity: 1;
+}
+
+.rain-drop {
+  position: absolute;
+  top: -10px;
+  width: 2px;
+  height: 14px;
+  background: linear-gradient(to bottom, transparent, rgba(2, 132, 199, 0.3));
+  border-radius: 0 0 2px 2px;
+  animation: rainFall linear infinite;
+}
+
+@keyframes rainFall {
+  0% { transform: translateY(-10px); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(400px); opacity: 0; }
+}
+
+/* ---- Enhanced Parallax Image Containers ---- */
+.parallax-img-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.parallax-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.15s linear;
+  will-change: transform;
+}
+
+/* ---- Staggered Reveal Animation System ---- */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-stagger.revealed > *:nth-child(1) { transition-delay: 0.04s; }
+.reveal-stagger.revealed > *:nth-child(2) { transition-delay: 0.1s; }
+.reveal-stagger.revealed > *:nth-child(3) { transition-delay: 0.16s; }
+.reveal-stagger.revealed > *:nth-child(4) { transition-delay: 0.22s; }
+.reveal-stagger.revealed > *:nth-child(5) { transition-delay: 0.28s; }
+.reveal-stagger.revealed > *:nth-child(6) { transition-delay: 0.34s; }
+.reveal-stagger.revealed > *:nth-child(7) { transition-delay: 0.4s; }
+.reveal-stagger.revealed > *:nth-child(8) { transition-delay: 0.46s; }
+
+.reveal-stagger.revealed > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- Premium Section Photo Backdrop ---- */
+.section-photo-backdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.05;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.section-photo-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(246, 244, 236, 0.6) 100%);
+}
+
+/* ---- Enhanced Farm Today Card Hover Glow ---- */
+.farm-today-card::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  right: -60%;
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(circle, rgba(46, 125, 50, 0.06), transparent 60%);
+  pointer-events: none;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  opacity: 0;
+}
+
+.farm-today-card:hover::after {
+  transform: scale(1.4);
+  opacity: 1;
+}
+
+/* ---- Enhanced Action Plan Timeline Line ---- */
+.action-plan-list {
+  position: relative;
+  padding-left: 20px;
+}
+
+.action-plan-list::before {
+  content: '';
+  position: absolute;
+  left: 31px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--danger-500), var(--harvest-500), var(--leaf-500));
+  border-radius: 1px;
+  opacity: 0.35;
+}
+
+/* ---- Enhanced Risk Card Threat Glow ---- */
+.risk-card.high-threat {
+  box-shadow: 0 4px 20px rgba(220, 38, 38, 0.08), var(--shadow-sm);
+}
+
+.risk-card.medium-threat {
+  box-shadow: 0 4px 20px rgba(217, 119, 6, 0.08), var(--shadow-sm);
+}
+
+.risk-card.good-threat {
+  box-shadow: 0 4px 20px rgba(46, 125, 50, 0.08), var(--shadow-sm);
+}
+
+/* ---- Upload Zone Scanning Overlay ---- */
+.upload-dropzone.scanning {
+  border-color: var(--leaf-500);
+  background: var(--leaf-50);
+}
+
+.upload-dropzone.scanning::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(46, 125, 50, 0.04) 45%,
+    rgba(46, 125, 50, 0.08) 50%,
+    rgba(46, 125, 50, 0.04) 55%,
+    transparent 100%
+  );
+  animation: scanOverlaySweep 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes scanOverlaySweep {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* ---- Enhanced Copilot Active State ---- */
+.copilot-mic-btn.on {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  animation: pulseMic 1.5s infinite;
+  box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5);
+}
+
+.copilot-waveform.active .c-wave-bar.on {
+  animation: wavePulse 0.7s ease-in-out infinite alternate;
+}
+
+/* ---- Premium Badge Shine Effect ---- */
+.hero-badge-pill {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-badge-pill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  animation: badgeShine 4s ease-in-out infinite;
+}
+
+@keyframes badgeShine {
+  0%, 80%, 100% { left: -100%; }
+  50% { left: 140%; }
+}
+
+/* ---- Enhanced Hero Telemetry Card Floating ---- */
+.hero-telemetry-card {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1), heroCardFloat 6s ease-in-out infinite 1s;
+}
+
+@keyframes heroCardFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.hero-telemetry-card:hover {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(-4px);
+}
+
+/* ---- Market Chart Glow on Hover ---- */
+.chart-container-wrap {
+  position: relative;
+}
+
+.chart-container-wrap::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  background: radial-gradient(ellipse at center, rgba(46, 125, 50, 0.04), transparent 70%);
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.chart-container-wrap:hover::after {
+  opacity: 1;
+}
+
+/* ---- Remedies Tab Enhanced Active State ---- */
+.remedy-tab-btn.active {
+  background: linear-gradient(135deg, var(--forest-800), var(--forest-700));
+  box-shadow: 0 4px 14px rgba(7, 22, 12, 0.3);
+}
+
+.remedy-tab-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.remedy-tab-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--leaf-400);
+  transition: width 0.3s ease, left 0.3s ease;
+  border-radius: 1px;
+}
+
+.remedy-tab-btn:hover::after {
+  width: 60%;
+  left: 20%;
+}
+
+.remedy-tab-btn.active::after {
+  width: 80%;
+  left: 10%;
+  background: var(--leaf-300);
+}
+
+/* ---- Organic Remedy Card Leaf Accent ---- */
+.organic-remedy-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.organic-remedy-card::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, rgba(46, 125, 50, 0.06), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  opacity: 0;
+}
+
+.organic-remedy-card:hover::before {
+  transform: scale(2);
+  opacity: 1;
+}
+
+/* ---- Premium Footer Enhancement ---- */
+.footer-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-section::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -60px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(74, 222, 128, 0.06), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.footer-section::after {
+  content: '';
+  position: absolute;
+  bottom: -80px;
+  left: -40px;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.04), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ---- Premium Final CTA Photo Ken Burns ---- */
+.final-cta-photo-bg {
+  animation: kenBurnsSlow 20s ease-in-out infinite alternate;
+}
+
+/* ---- Smooth Scroll Indicator for Long Sections ---- */
+.scroll-indicator {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.72rem;
+  font-weight: 600;
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+.scroll-indicator-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  animation: scrollDotPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+@keyframes scrollDotPulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* ---- Enhanced Responsive: 390px Mobile ---- */
+@media (max-width: 390px) {
+  .hero-section {
+    padding: 44px 14px 60px;
+    min-height: auto;
+  }
+
+  .hero-title {
+    font-size: 1.7rem;
+    line-height: 1.15;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .hero-indic {
+    font-size: 0.82rem;
+  }
+
+  .hero-actions-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 20px;
+  }
+
+  .hero-badge-pill {
+    font-size: 0.7rem;
+    padding: 5px 10px;
+  }
+
+  .hero-telemetry-card {
+    padding: 16px;
+  }
+
+  .telemetry-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .telemetry-item {
+    padding: 10px;
+  }
+
+  .section-bg-dark-green,
+  .section-bg-sky,
+  .section-bg-warm {
+    margin: 0 -14px;
+    padding: 32px 14px;
+    border-radius: var(--radius-lg);
+  }
+
+  .main-content {
+    padding: 20px 14px 40px;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .section-title-wrap h2 {
+    font-size: 1.25rem;
+  }
+
+  .card-ui {
+    padding: 16px;
+  }
+
+  .risk-center-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .market-kpi-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .forecast-days-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .wx-top-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .wx-details-grid {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .wx-answers-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .stage-calendar-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .copilot-panel {
+    padding: 20px 16px;
+  }
+
+  .copilot-mic-btn {
+    width: 58px;
+    height: 58px;
+    font-size: 1.5rem;
+  }
+
+  .copilot-lang-selector {
+    gap: 4px;
+  }
+
+  .copilot-lbtn {
+    padding: 4px 8px;
+    font-size: 0.72rem;
+  }
+
+  .sample-leaves-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .sample-leaf-chip {
+    font-size: 0.72rem;
+    padding: 5px 10px;
+  }
+
+  .remedy-nav-tabs {
+    gap: 6px;
+  }
+
+  .remedy-tab-btn {
+    padding: 7px 12px;
+    font-size: 0.78rem;
+  }
+
+  .remedy-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .final-cta-section {
+    padding: 32px 16px;
+    margin: 0 0 40px;
+    border-radius: var(--radius-lg);
+  }
+
+  .final-cta-title {
+    font-size: 1.5rem;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .footer-bot {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .organic-blob {
+    display: none;
+  }
+
+  .nav-container {
+    padding: 0 14px;
+  }
+
+  .brand-name {
+    font-size: 1.15rem;
+  }
+
+  .brand-tag {
+    display: none;
+  }
+}
+
+/* ---- Enhanced Responsive: 481px–768px Tablet ---- */
+@media (min-width: 391px) and (max-width: 768px) {
+  .hero-section {
+    padding: 56px 20px 72px;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .section-bg-dark-green,
+  .section-bg-sky,
+  .section-bg-warm {
+    margin: 0 -20px;
+    padding: 40px 20px;
+  }
+
+  .main-content {
+    padding: 28px 20px 56px;
+  }
+
+  .risk-center-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .organic-blob-1 { width: 350px; height: 350px; }
+  .organic-blob-2 { width: 300px; height: 300px; }
+  .organic-blob-3 { width: 250px; height: 250px; }
+}
+
+/* ---- Print Styles ---- */
+@media print {
+  .floating-nature-container,
+  .organic-blob,
+  .hero-floating-leaf,
+  .hero-sun-glow,
+  .weather-cloud,
+  .rain-container,
+  .scroll-indicator {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .section-bg-dark-green,
+  .section-bg-sky,
+  .section-bg-warm {
+    background: #f5f5f5;
+    color: #000;
+  }
+}
+
+/* ==========================================================================
+   ONE LIVING DIGITAL FARM — DEPTH, ATMOSPHERE & 3D LAYER (FINAL PASS)
+   Loaded last: intentionally overrides earlier flat treatments.
+   ========================================================================== */
+
+:root {
+  /* Depth-based elevation: green-tinted ambient + contact shadow */
+  --depth-1: 0 1px 2px rgba(12, 34, 18, 0.05), 0 2px 8px rgba(12, 34, 18, 0.04);
+  --depth-2: 0 2px 4px rgba(12, 34, 18, 0.05), 0 10px 24px -6px rgba(12, 34, 18, 0.10);
+  --depth-3: 0 3px 6px rgba(12, 34, 18, 0.06), 0 20px 44px -12px rgba(12, 34, 18, 0.16);
+  --depth-4: 0 6px 12px rgba(12, 34, 18, 0.07), 0 34px 70px -18px rgba(12, 34, 18, 0.22);
+  --rim-light: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --rim-dark: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --ease-natural: cubic-bezier(0.22, 1, 0.36, 1);
+  --leaf-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%232e7d32' stroke-opacity='0.055' stroke-width='1.2'%3E%3Cpath d='M28 96c-9-14-4-31 9-40 13-9 30-7 41 3-2 16-12 30-26 36-8 4-18 5-24 1z'/%3E%3Cpath d='M37 99c8-14 20-25 34-31'/%3E%3Cpath d='M118 46c6 10 3 22-6 29-9 6-21 5-29-2 1-11 8-21 18-26 6-3 13-3 17-1z'/%3E%3Cpath d='M124 48c-6 10-14 18-24 22'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---- Continuous living-farm background: gradients + leaf pattern + crop rows ---- */
+body {
+  background-color: var(--bg-canvas);
+  background-image:
+    var(--leaf-pattern),
+    repeating-linear-gradient(97deg, rgba(67, 83, 44, 0.028) 0px, rgba(67, 83, 44, 0.028) 1px, transparent 1px, transparent 52px),
+    radial-gradient(ellipse 90% 55% at 12% 2%, rgba(46, 125, 50, 0.10) 0%, transparent 62%),
+    radial-gradient(ellipse 70% 45% at 88% 22%, rgba(217, 119, 6, 0.055) 0%, transparent 58%),
+    radial-gradient(ellipse 80% 50% at 45% 52%, rgba(2, 132, 199, 0.045) 0%, transparent 60%),
+    radial-gradient(ellipse 75% 45% at 6% 74%, rgba(46, 125, 50, 0.075) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 40% at 94% 92%, rgba(245, 158, 11, 0.05) 0%, transparent 55%),
+    linear-gradient(178deg, #f7f5ed 0%, #f3f1e6 40%, #eef2e6 72%, #f4f2e8 100%);
+  background-attachment: fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed;
+  background-size: 150px 150px, auto, auto, auto, auto, auto, auto, auto;
+}
+
+/* Softer, less papery grain */
+body::before { opacity: 0.018; }
+
+/* ==========================================================================
+   HERO — STRONGEST DEPTH: LAYERED FARM ENVIRONMENT + 3D PANEL STAGE
+   ========================================================================== */
+.hero-section {
+  min-height: min(88vh, 760px);
+  padding: 96px 24px 132px;
+}
+
+/* Photo sits deepest, slightly desaturated so type stays readable */
+.hero-bg-photo {
+  filter: saturate(0.92) contrast(1.04);
+  transform: scale(1.06);
+}
+
+/* Overlay: deep forest, warmer at the soil line */
+.hero-overlay {
+  background:
+    radial-gradient(ellipse 60% 50% at 78% 14%, rgba(76, 175, 80, 0.30) 0%, transparent 58%),
+    radial-gradient(ellipse 55% 45% at 8% 88%, rgba(217, 119, 6, 0.20) 0%, transparent 52%),
+    linear-gradient(168deg, rgba(4, 12, 6, 0.90) 0%, rgba(10, 28, 16, 0.80) 38%, rgba(12, 34, 20, 0.86) 72%, rgba(7, 22, 12, 0.94) 100%);
+}
+
+/* Horizon bleed: hero dissolves into the page canvas — one continuous farm */
+.hero-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 190px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(246, 244, 236, 0) 0%, rgba(246, 244, 236, 0.28) 52%, rgba(246, 244, 236, 0.74) 82%, rgba(246, 244, 236, 0.94) 100%);
+}
+
+/* Soft sunlight shafts drifting across the field */
+.hero-sun-rays {
+  position: absolute;
+  inset: -10% -20%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.30;
+  background: repeating-linear-gradient(102deg,
+    rgba(255, 241, 174, 0) 0px,
+    rgba(255, 241, 174, 0.055) 90px,
+    rgba(255, 241, 174, 0) 210px);
+  mix-blend-mode: screen;
+  animation: sunShaftDrift 34s ease-in-out infinite alternate;
+}
+
+@keyframes sunShaftDrift {
+  0% { transform: translate3d(-3%, 0, 0); opacity: 0.20; }
+  100% { transform: translate3d(3%, 1.5%, 0); opacity: 0.36; }
+}
+
+/* Pollen / dust motes lit by the sun (count controlled in JS) */
+.hero-pollen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pollen-mote {
+  position: absolute;
+  bottom: -12px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 199, 0.95) 0%, rgba(250, 224, 130, 0.35) 60%, transparent 72%);
+  opacity: 0;
+  animation: moteRise linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes moteRise {
+  0% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0; }
+  12% { opacity: 0.75; }
+  70% { opacity: 0.55; }
+  100% { transform: translate3d(var(--mx, 30px), calc(-1 * var(--mrise, 70vh)), 0) scale(1.15); opacity: 0; }
+}
+
+.hero-container {
+  max-width: 1300px;
+  gap: 64px;
+}
+
+/* Copy layer floats slightly toward the viewer */
+.hero-copy-layer {
+  position: relative;
+  z-index: 4;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 4.8vw, 4rem);
+  letter-spacing: -0.035em;
+  text-shadow: 0 2px 20px rgba(4, 12, 6, 0.45);
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  max-width: 600px;
+  text-shadow: 0 1px 12px rgba(4, 12, 6, 0.4);
+}
+
+/* ---- 3D PANEL STAGE ---- */
+.hero-3d-stage {
+  position: relative;
+  z-index: 3;
+  transform-style: preserve-3d;
+  transform:
+    perspective(1150px)
+    rotateY(var(--stage-ry, -6deg))
+    rotateX(var(--stage-rx, 2.2deg));
+  transition: transform 0.9s var(--ease-natural);
+}
+
+.hero-3d-stage .hero-telemetry-card {
+  background: linear-gradient(158deg, rgba(7, 22, 12, 0.90) 0%, rgba(14, 40, 23, 0.84) 100%);
+  border: 1px solid rgba(180, 235, 190, 0.22);
+  box-shadow:
+    0 40px 90px -30px rgba(2, 10, 5, 0.85),
+    0 18px 40px -18px rgba(2, 10, 5, 0.55),
+    var(--rim-dark);
+}
+
+/* Floating info cards at different depths */
+.hero-float-chip {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 15px;
+  border-radius: 14px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 248, 238, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 26px 50px -18px rgba(2, 12, 6, 0.55),
+    0 8px 18px -8px rgba(2, 12, 6, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transform: translate3d(var(--px, 0px), var(--py, 0px), var(--z, 30px));
+  animation: chipFloat 11s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@keyframes chipFloat {
+  0%, 100% { transform: translate3d(var(--px, 0px), var(--py, 0px), var(--z, 30px)); }
+  50% { transform: translate3d(var(--px, 0px), calc(var(--py, 0px) - 11px), var(--z, 30px)); }
+}
+
+.hfc-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.15));
+}
+
+.hfc-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--olive-700);
+}
+
+.hfc-value {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--forest-900);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.chip-health {
+  --z: 44px;
+  top: -26px;
+  left: -44px;
+  animation-delay: 0s;
+}
+
+.chip-weather {
+  --z: 76px;
+  top: 44%;
+  right: -46px;
+  animation-delay: 1.8s;
+}
+
+.chip-market {
+  --z: 24px;
+  bottom: -26px;
+  left: -18px;
+  animation-delay: 3.4s;
+  /* Deepest chip reads slightly cooler, so the depth order is legible */
+  background: linear-gradient(150deg, rgba(252, 253, 250, 0.90) 0%, rgba(238, 244, 232, 0.86) 100%);
+}
+
+.hero-trust-line { margin-top: 4px; }
+
+/* ==========================================================================
+   SECTION MOODS — variations of the same farm, not different websites
+   ========================================================================== */
+.section-anchor { margin-bottom: 68px; }
+
+.section-title-wrap h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+  letter-spacing: -0.028em;
+  line-height: 1.18;
+}
+
+.section-title-wrap p { font-size: 0.95rem; }
+
+.panel-eyebrow {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--leaf-600);
+  margin-bottom: 4px;
+}
+
+/* Crop / earth mood */
+.section-bg-field {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 30px;
+  margin: 0 -24px;
+  border-radius: var(--radius-xl);
+  background:
+    var(--leaf-pattern),
+    radial-gradient(ellipse 60% 50% at 12% 8%, rgba(46, 125, 50, 0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 50% at 92% 88%, rgba(78, 50, 44, 0.07) 0%, transparent 58%),
+    linear-gradient(172deg, #eef4e6 0%, #f2f3e8 55%, #f6f4ec 100%);
+  background-size: 150px 150px, auto, auto, auto;
+  border: 1px solid rgba(46, 125, 50, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* AI / Copilot mood: deep green */
+.section-bg-deep {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 30px;
+  margin: 0 -24px;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(ellipse 55% 45% at 85% 10%, rgba(76, 175, 80, 0.16) 0%, transparent 58%),
+    radial-gradient(ellipse 50% 40% at 10% 90%, rgba(217, 119, 6, 0.09) 0%, transparent 55%),
+    linear-gradient(170deg, #071a0e 0%, #0c2214 45%, #112d1b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 30px 70px -34px rgba(4, 12, 6, 0.6);
+}
+
+.section-bg-deep .section-title-wrap h2 { color: #fff; }
+.section-bg-deep .section-title-wrap h2 svg { color: var(--leaf-300); }
+.section-bg-deep .section-title-wrap p { color: rgba(255, 255, 255, 0.72); }
+
+.section-bg-deep .section-tag {
+  background: rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.86);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Sky + harvest moods: soften so they read as weather/light, not new brands */
+.section-bg-sky {
+  padding: 56px 30px;
+  border: 1px solid rgba(2, 132, 199, 0.10);
+  background:
+    radial-gradient(ellipse 60% 45% at 22% 10%, rgba(2, 132, 199, 0.10) 0%, transparent 58%),
+    radial-gradient(ellipse 55% 45% at 80% 90%, rgba(46, 125, 50, 0.06) 0%, transparent 55%),
+    linear-gradient(178deg, #e9f3fb 0%, #eff6f8 48%, #f5f4ec 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.section-bg-warm {
+  padding: 56px 30px;
+  border: 1px solid rgba(217, 119, 6, 0.12);
+  background:
+    var(--leaf-pattern),
+    radial-gradient(ellipse 55% 45% at 55% 8%, rgba(217, 119, 6, 0.10) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 45% at 12% 92%, rgba(46, 125, 50, 0.05) 0%, transparent 55%),
+    linear-gradient(178deg, #fdf7e6 0%, #faf3e0 45%, #f6f4ec 100%);
+  background-size: 150px 150px, auto, auto, auto;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.section-bg-dark-green {
+  padding: 56px 30px;
+  box-shadow: 0 34px 80px -38px rgba(4, 12, 6, 0.65);
+}
+
+/* ==========================================================================
+   CARDS — DEPTH INSTEAD OF FLAT WHITE BOXES
+   ========================================================================== */
+.card-ui {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 252, 247, 0.92) 100%);
+  border: 1px solid rgba(46, 125, 50, 0.10);
+  box-shadow: var(--depth-2), var(--rim-light);
+  transition:
+    transform 0.5s var(--ease-natural),
+    box-shadow 0.45s var(--ease-natural),
+    border-color 0.4s ease;
+}
+
+.card-ui:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--depth-3), var(--rim-light);
+  border-color: rgba(46, 125, 50, 0.20);
+}
+
+.card-ui-title h3 { letter-spacing: -0.02em; }
+
+.card-icon { box-shadow: inset 0 0 0 1px rgba(46, 125, 50, 0.10); }
+
+/* ---- Subtle 3D tilt on important cards (capped at ~3.5deg) ---- */
+.card-tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card-ui.card-tilt,
+.card-ui.card-tilt:hover {
+  transform:
+    perspective(1000px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translateY(var(--tilt-lift, 0px));
+}
+
+.card-ui.card-tilt:hover { --tilt-lift: -4px; }
+
+
+/* ---- Crop scanner: the hero of the product story ---- */
+.card-scanner {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% -10%, rgba(76, 175, 80, 0.13) 0%, transparent 62%),
+    linear-gradient(180deg, #ffffff 0%, #f8faf4 100%);
+  border-color: rgba(46, 125, 50, 0.18);
+  box-shadow: var(--depth-3), var(--rim-light);
+}
+
+.card-scanner .upload-dropzone {
+  border-color: rgba(46, 125, 50, 0.30);
+  background:
+    var(--leaf-pattern),
+    linear-gradient(180deg, rgba(240, 247, 235, 0.75) 0%, rgba(248, 251, 244, 0.6) 100%);
+  background-size: 150px 150px, auto;
+  box-shadow: inset 0 2px 14px rgba(12, 34, 18, 0.05);
+}
+
+.card-scanner .upload-dropzone:hover {
+  border-color: var(--leaf-500);
+  box-shadow: inset 0 2px 18px rgba(12, 34, 18, 0.07), 0 0 0 4px rgba(76, 175, 80, 0.08);
+}
+
+/* ---- Treatment card: warm, advice-shaped ---- */
+.card-treatment {
+  background:
+    radial-gradient(ellipse 65% 55% at 100% 0%, rgba(217, 119, 6, 0.10) 0%, transparent 60%),
+    linear-gradient(180deg, #fffdf7 0%, #fbf7ec 100%);
+  border-color: rgba(217, 119, 6, 0.16);
+}
+
+/* ---- Chart cards: faint field-plot grid so they don't read as blank white ---- */
+.card-chart {
+  background:
+    repeating-linear-gradient(0deg, rgba(46, 125, 50, 0.045) 0px, rgba(46, 125, 50, 0.045) 1px, transparent 1px, transparent 34px),
+    repeating-linear-gradient(90deg, rgba(46, 125, 50, 0.045) 0px, rgba(46, 125, 50, 0.045) 1px, transparent 1px, transparent 34px),
+    linear-gradient(180deg, #ffffff 0%, #f9faf5 100%);
+  border-color: rgba(46, 125, 50, 0.12);
+}
+
+.chart-card-title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--forest-900);
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-card-title::before {
+  content: '';
+  width: 3px;
+  height: 15px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--leaf-500), var(--forest-700));
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   PRODUCT STORY STRIP: photo -> check -> result -> risk -> what to do
+   ========================================================================== */
+.crop-flow-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.75) 0%, rgba(244, 249, 238, 0.55) 100%);
+  border: 1px solid rgba(46, 125, 50, 0.12);
+  box-shadow: var(--depth-1), var(--rim-light);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.crop-flow-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 6px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  transition: transform 0.4s var(--ease-natural), background 0.4s ease;
+}
+
+.crop-flow-step:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.cfs-icon {
+  font-size: 1.2rem;
+  line-height: 1.4;
+  filter: drop-shadow(0 2px 3px rgba(12, 34, 18, 0.14));
+}
+
+.cfs-name {
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--forest-900);
+}
+
+.cfs-note {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.crop-flow-arrow {
+  color: var(--leaf-500);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.cfs-final {
+  background: rgba(76, 175, 80, 0.10);
+  box-shadow: inset 0 0 0 1px rgba(46, 125, 50, 0.16);
+}
+
+/* ==========================================================================
+   FEATURE PANEL: "COULD YOUR CROP GET SICK IN THE NEXT 7 DAYS?"
+   ========================================================================== */
+.panel-dark-feature {
+  margin-top: 18px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(ellipse 60% 60% at 90% 0%, rgba(217, 119, 6, 0.16) 0%, transparent 58%),
+    linear-gradient(158deg, #08190e 0%, #102a19 60%, #14331e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 26px 56px -26px rgba(4, 12, 6, 0.6), var(--rim-dark);
+  transform: translateZ(0);
+}
+
+.panel-dark-feature .panel-eyebrow { color: var(--harvest-300, #fcd34d); }
+
+.panel-dark-feature .fr-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: #fff;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.panel-dark-feature .fr-sub {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.62);
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  white-space: nowrap;
+}
+
+.panel-dark-feature .forecast-risk-head { align-items: flex-start; gap: 14px; }
+
+.panel-dark-feature .fr-timeline { height: 96px; }
+
+.panel-dark-feature .fr-day-name { color: rgba(255, 255, 255, 0.60); }
+
+.panel-dark-feature .fr-day-bar-wrap {
+  height: 58px;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.panel-dark-feature .fr-day-bar {
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.panel-dark-feature .fr-day-risk-label { color: rgba(255, 255, 255, 0.9); }
+
+.fr-why {
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.055);
+  border-left: 3px solid var(--harvest-500);
+}
+
+.fr-why strong { color: #fff; }
+
+/* ==========================================================================
+   "WHAT SHOULD I DO TODAY?" — DARK FEATURE CARD ON CANVAS
+   ========================================================================== */
+.card-today-plan {
+  padding: 28px;
+  background:
+    radial-gradient(ellipse 55% 50% at 92% 6%, rgba(76, 175, 80, 0.18) 0%, transparent 58%),
+    radial-gradient(ellipse 50% 45% at 4% 96%, rgba(217, 119, 6, 0.12) 0%, transparent 55%),
+    linear-gradient(158deg, #07160c 0%, #102a19 55%, #14331e 100%);
+  box-shadow: 0 34px 76px -32px rgba(4, 12, 6, 0.62), var(--rim-dark);
+}
+
+.card-today-plan .card-ui-title h3 {
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+}
+
+.card-today-plan .card-ui-title p { color: rgba(255, 255, 255, 0.66); }
+
+.card-today-plan .section-tag,
+.card-today-plan .card-ui-tag {
+  background: rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.card-today-plan .action-plan-list::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.02));
+}
+
+.card-today-plan .action-plan-item {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.card-today-plan .action-plan-item:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateX(5px);
+}
+
+.card-today-plan .action-title { color: #fff; }
+.card-today-plan .action-desc { color: rgba(255, 255, 255, 0.70); }
+
+.card-today-plan .action-plan-item.checked .action-title { color: rgba(255, 255, 255, 0.42); }
+
+.card-today-plan .action-check-box {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.30);
+}
+
+.card-today-plan .action-check-box.checked {
+  background: var(--leaf-500);
+  border-color: var(--leaf-500);
+}
+
+/* ==========================================================================
+   RESPONSIVE — keep the premium feel, drop the heavy 3D
+   ========================================================================== */
+@media (max-width: 1360px) {
+  .chip-health { left: -10px; top: -18px; }
+  .chip-weather { right: -8px; }
+  .chip-market { left: 4px; bottom: -18px; }
+}
+
+@media (max-width: 1024px) {
+  .hero-3d-stage { transform: none !important; }
+  .card-ui.card-tilt,
+  .card-ui.card-tilt:hover { transform: translateY(var(--tilt-lift, 0px)); }
+  .section-bg-field,
+  .section-bg-deep { padding: 44px 22px; }
+}
+
+@media (max-width: 768px) {
+  .hero-section { padding: 76px 20px 96px; perspective: none; }
+  .hero-float-chip {
+    position: static;
+    animation: none;
+    transform: none;
+    box-shadow: var(--depth-2), var(--rim-light);
+  }
+  .hero-3d-stage {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .hero-3d-stage .hero-telemetry-card { width: 100%; }
+  .hero-float-chip { flex: 1 1 46%; }
+  .hero-sun-rays { opacity: 0.16; animation: none; }
+  .hero-pollen { display: none; }
+  .crop-flow-strip {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+  }
+  .crop-flow-arrow { display: none; }
+  .crop-flow-step { flex: 1 1 30%; min-width: 92px; }
+  .section-bg-field,
+  .section-bg-deep,
+  .section-bg-sky,
+  .section-bg-warm,
+  .section-bg-dark-green { padding: 34px 20px; margin: 0 -20px; border-radius: var(--radius-lg); }
+  .panel-dark-feature { padding: 16px; }
+  .panel-dark-feature .fr-sub { display: none; }
+  .card-today-plan { padding: 20px; }
+  .card-today-plan .card-ui-title h3 { font-size: 1.12rem; }
+  body { background-attachment: scroll, scroll, scroll, scroll, scroll, scroll, scroll, scroll; }
+}
+
+@media (max-width: 480px) {
+  .hero-float-chip { flex: 1 1 100%; }
+  .crop-flow-step { flex: 1 1 45%; }
+  .section-bg-field,
+  .section-bg-deep,
+  .section-bg-sky,
+  .section-bg-warm,
+  .section-bg-dark-green { padding: 30px 14px; margin: 0 -14px; }
+  .section-anchor { margin-bottom: 44px; }
+}
+
+/* ==========================================================================
+   MOTION PREFERENCES — atmosphere stays, movement stops
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .hero-sun-rays,
+  .hero-float-chip,
+  .pollen-mote { animation: none !important; }
+  .hero-pollen { display: none; }
+  .hero-3d-stage { transition: none; }
+  .card-ui.card-tilt,
+  .card-ui.card-tilt:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 1025px) {
+  .hero-3d-stage {
+    transform: perspective(1150px) rotateY(-5deg) rotateX(1.8deg);
+  }
+}
+
+/* ---- Keep glass / dark card variants winning over the base .card-ui skin ---- */
+.card-ui.card-glass {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.62) 0%, rgba(246, 250, 255, 0.44) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow: 0 18px 44px -18px rgba(8, 20, 10, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(22px) saturate(1.15);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+}
+
+.card-ui.card-glass:hover {
+  box-shadow: 0 26px 56px -20px rgba(8, 20, 10, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.card-ui.card-dark-green {
+  background: linear-gradient(158deg, #07160c 0%, #102a19 55%, #14331e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: #fff;
+}
+
+/* ---- Tilt for panels that aren't .card-ui (copilot, weather main) ---- */
+.card-tilt:not(.card-ui) {
+  transform:
+    perspective(1000px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg));
+  transition:
+    transform 0.55s var(--ease-natural),
+    box-shadow 0.45s var(--ease-natural);
+}
+
+/* ---- Deep-green AI section: lift the panels off the background ---- */
+.section-bg-deep .copilot-panel {
+  background:
+    radial-gradient(circle at 50% 6%, rgba(76, 175, 80, 0.30) 0%, transparent 58%),
+    radial-gradient(circle at 8% 94%, rgba(217, 119, 6, 0.16) 0%, transparent 52%),
+    linear-gradient(158deg, #123320 0%, #0b2314 55%, #16391f 100%);
+  border: 1px solid rgba(180, 235, 190, 0.26);
+  box-shadow:
+    0 34px 70px -26px rgba(2, 8, 4, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.section-bg-deep .card-ui {
+  box-shadow: 0 34px 70px -26px rgba(2, 8, 4, 0.6), var(--rim-light);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.section-bg-deep .card-ui:hover {
+  box-shadow: 0 40px 84px -26px rgba(2, 8, 4, 0.7), var(--rim-light);
+}
+
+@media (max-width: 1024px) {
+  .card-tilt:not(.card-ui) { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-tilt:not(.card-ui) { transform: none; }
+}
+
+/* Safety net: if motion is reduced the reveal observers never run,
+   so content must be visible without them. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-stagger > *,
+  .reveal-init {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .chart-container-wrap {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

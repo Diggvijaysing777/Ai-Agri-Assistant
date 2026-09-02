@@ -42,7 +42,11 @@ function swTab(btn, id) {
   document.querySelectorAll('.remedy-tab-pane, .tc').forEach(c => c.classList.remove('active'));
   btn.classList.add('active');
   const target = document.getElementById(id);
-  if (target) target.classList.add('active');
+  if (target) {
+    target.classList.add('active');
+    // Hidden panes never trigger the scroll observer, so reveal their cards now
+    target.querySelectorAll('.reveal-stagger').forEach(grid => grid.classList.add('revealed'));
+  }
 }
 
 // 1-CLICK SAMPLE LEAVES FOR TESTING & DEMO
@@ -170,7 +174,7 @@ function applyDiagnosticResult(data) {
   const dBadge = document.getElementById('dBadge');
   if (dBadge) {
     dBadge.className = 'diagnosis-badge ' + data.badgeClass;
-    dBadge.textContent = (data.badgeClass === 'diag-healthy' ? '✓ ' : '⚠️ ') + data.problem + ' • ' + data.confidence + ' Confidence';
+    dBadge.textContent = (data.badgeClass === 'diag-healthy' ? '✓ ' : '⚠️ ') + data.problem + ' • AI is ' + data.confidence + ' sure';
   }
   
   const dBox = document.getElementById('dBox');
@@ -802,7 +806,429 @@ function initScrollInteractions() {
   }, { passive: true });
 }
 
+// ==========================================================================
+// FLOATING NATURE PARTICLE SYSTEM (Leaves, Seeds, Organic Elements)
+// ==========================================================================
+const NATURE_EMOJIS = ['🍃', '🌿', '🍂', '🌱', '🌾', '☘️', '🪴'];
+let floatingLeaves = [];
+let natureAnimFrame = null;
+
+function createFloatingLeaf(container) {
+  const leaf = document.createElement('div');
+  leaf.className = 'floating-nature-leaf';
+  leaf.textContent = NATURE_EMOJIS[Math.floor(Math.random() * NATURE_EMOJIS.length)];
+  leaf.style.left = Math.random() * 100 + '%';
+  leaf.style.fontSize = (0.8 + Math.random() * 0.8) + 'rem';
+  leaf.style.opacity = '0';
+
+  const duration = 18000 + Math.random() * 20000;
+  const drift = -80 + Math.random() * 160;
+  const rotateStart = Math.random() * 360;
+  const rotateEnd = rotateStart + 180 + Math.random() * 360;
+
+  container.appendChild(leaf);
+
+  const leafData = {
+    el: leaf,
+    startTime: performance.now(),
+    duration: duration,
+    startX: parseFloat(leaf.style.left),
+    drift: drift,
+    rotateStart: rotateStart,
+    rotateEnd: rotateEnd,
+    swayAmplitude: 20 + Math.random() * 40,
+    swayFrequency: 0.0005 + Math.random() * 0.001
+  };
+
+  floatingLeaves.push(leafData);
+  return leafData;
+}
+
+function animateFloatingLeaves(timestamp) {
+  const container = document.getElementById('floatingNature');
+  if (!container) return;
+
+  // Spawn new leaves periodically
+  if (floatingLeaves.length < 8 && Math.random() < 0.008) {
+    createFloatingLeaf(container);
+  }
+
+  // Update existing leaves
+  for (let i = floatingLeaves.length - 1; i >= 0; i--) {
+    const lf = floatingLeaves[i];
+    const elapsed = timestamp - lf.startTime;
+    const progress = Math.min(elapsed / lf.duration, 1);
+
+    // Y position: bottom to top
+    const y = (1 - progress) * (window.innerHeight + 80) - 40;
+    // X position: drift + sine sway
+    const sway = Math.sin(elapsed * lf.swayFrequency) * lf.swayAmplitude;
+    const x = (lf.startX / 100) * window.innerWidth + lf.drift * progress + sway;
+    // Rotation
+    const rotation = lf.rotateStart + (lf.rotateEnd - lf.rotateStart) * progress;
+    // Opacity: fade in, sustain, fade out
+    let opacity = 0;
+    if (progress < 0.08) opacity = progress / 0.08;
+    else if (progress > 0.85) opacity = (1 - progress) / 0.15;
+    else opacity = 1;
+    opacity *= 0.45;
+
+    lf.el.style.transform = `translate(${x}px, ${y}px) rotate(${rotation}deg)`;
+    lf.el.style.opacity = opacity;
+
+    // Remove completed leaves
+    if (progress >= 1) {
+      lf.el.remove();
+      floatingLeaves.splice(i, 1);
+    }
+  }
+
+  natureAnimFrame = requestAnimationFrame(animateFloatingLeaves);
+}
+
+function initFloatingNature() {
+  const container = document.getElementById('floatingNature');
+  if (!container) return;
+
+  // Check reduced motion preference
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Seed initial leaves
+  for (let i = 0; i < 4; i++) {
+    setTimeout(() => createFloatingLeaf(container), i * 2500);
+  }
+
+  natureAnimFrame = requestAnimationFrame(animateFloatingLeaves);
+}
+
+// ==========================================================================
+// PARALLAX SCROLL EFFECT (Subtle depth on hero & photo sections)
+// ==========================================================================
+function initParallaxScroll() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const heroPhoto = document.querySelector('.hero-bg-photo');
+  const heroSunGlow = document.querySelector('.hero-sun-glow');
+  const ctaPhoto = document.querySelector('.final-cta-photo-bg');
+
+  let ticking = false;
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        const scrollY = window.scrollY;
+
+        if (heroPhoto && scrollY < 800) {
+          heroPhoto.style.transform = `scale(1.06) translateY(${scrollY * 0.12}px)`;
+        }
+
+        if (heroSunGlow && scrollY < 600) {
+          heroSunGlow.style.transform = `translate(${-scrollY * 0.03}px, ${scrollY * 0.05}px) scale(${1 + scrollY * 0.0002})`;
+        }
+
+        if (ctaPhoto) {
+          const rect = ctaPhoto.parentElement.getBoundingClientRect();
+          if (rect.top < window.innerHeight && rect.bottom > 0) {
+            const offset = (rect.top / window.innerHeight) * 30;
+            ctaPhoto.style.transform = `scale(1.08) translateY(${offset}px)`;
+          }
+        }
+
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+}
+
+// ==========================================================================
+// ENHANCED SCROLL REVEAL (Staggered + Counter Animation)
+// ==========================================================================
+function initEnhancedReveal() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Staggered reveal for grids
+  const staggerContainers = document.querySelectorAll('.reveal-stagger');
+  const staggerObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        staggerObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+  staggerContainers.forEach((el) => staggerObserver.observe(el));
+
+  // Section photo backdrop fade
+  const photoBackdrops = document.querySelectorAll('.section-photo-backdrop');
+  const backdropObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '0.06';
+      }
+    });
+  }, { threshold: 0.2 });
+
+  photoBackdrops.forEach((el) => backdropObserver.observe(el));
+}
+
+// ==========================================================================
+// COUNTER ANIMATION (Smooth number counting for stats)
+// ==========================================================================
+function animateCounter(el, target, prefix, suffix, duration) {
+  prefix = prefix || '';
+  suffix = suffix || '';
+  duration = duration || 1200;
+
+  const start = 0;
+  const startTime = performance.now();
+
+  function update(currentTime) {
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    // Ease out cubic
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(start + (target - start) * eased);
+
+    el.textContent = prefix + current.toLocaleString('en-IN') + suffix;
+
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    }
+  }
+
+  requestAnimationFrame(update);
+}
+
+// ==========================================================================
+// ENHANCED SCANNER ANIMATION
+// ==========================================================================
+function enhanceScanner() {
+  const upZone = document.getElementById('upZone');
+  if (!upZone) return;
+
+  // Add visual scanning feedback to file input
+  const fileInput = upZone.querySelector('input[type="file"]');
+  if (fileInput) {
+    fileInput.addEventListener('change', () => {
+      upZone.classList.add('scanning');
+      setTimeout(() => upZone.classList.remove('scanning'), 2000);
+    });
+  }
+
+  // Add hover glow effect
+  upZone.addEventListener('mouseenter', () => {
+    if (!upZone.classList.contains('scanning')) {
+      upZone.style.borderColor = 'var(--leaf-500)';
+      upZone.style.background = 'linear-gradient(135deg, var(--leaf-50), var(--bg-card-subtle))';
+    }
+  });
+
+  upZone.addEventListener('mouseleave', () => {
+    if (!upZone.classList.contains('scanning')) {
+      upZone.style.borderColor = '';
+      upZone.style.background = '';
+    }
+  });
+}
+
+// ==========================================================================
+// WEATHER RAIN EFFECT TOGGLE
+// ==========================================================================
+function toggleRainEffect(show) {
+  const weatherSection = document.getElementById('weather');
+  if (!weatherSection) return;
+
+  let rainContainer = weatherSection.querySelector('.rain-container');
+  if (!rainContainer) {
+    rainContainer = document.createElement('div');
+    rainContainer.className = 'rain-container';
+    // Create rain drops
+    for (let i = 0; i < 30; i++) {
+      const drop = document.createElement('div');
+      drop.className = 'rain-drop';
+      drop.style.left = Math.random() * 100 + '%';
+      drop.style.animationDuration = (0.5 + Math.random() * 0.5) + 's';
+      drop.style.animationDelay = Math.random() * 2 + 's';
+      rainContainer.appendChild(drop);
+    }
+    weatherSection.appendChild(rainContainer);
+  }
+
+  if (show) {
+    rainContainer.classList.add('active');
+  } else {
+    rainContainer.classList.remove('active');
+  }
+}
+
+// ==========================================================================
+// SMOOTH SCROLL PROGRESS INDICATOR
+// ==========================================================================
+function initScrollProgress() {
+  const nav = document.querySelector('.top-nav');
+  if (!nav) return;
+
+  // Create progress bar
+  const progressBar = document.createElement('div');
+  progressBar.style.cssText = `
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--leaf-500), var(--harvest-500));
+    transition: width 0.15s ease;
+    width: 0%;
+    z-index: 1001;
+    border-radius: 0 1px 1px 0;
+  `;
+  nav.appendChild(progressBar);
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = progress + '%';
+  }, { passive: true });
+}
+
+// ==========================================================================
+// HERO 3D ENVIRONMENT — pointer-driven depth (desktop only, motion-safe)
+// ==========================================================================
+const prefersReducedMotion = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function initHero3D() {
+  const stage = document.getElementById('hero3d');
+  const hero = document.getElementById('hero');
+  if (!stage || !hero) return;
+  if (prefersReducedMotion() || window.innerWidth < 1025) return;
+
+  const chips = Array.from(stage.querySelectorAll('[data-depth]'));
+  let targetX = 0, targetY = 0, curX = 0, curY = 0, running = false;
+
+  // Rest pose keeps a gentle 3D read even before the pointer arrives
+  const REST_RY = -6, REST_RX = 2.2, MAX = 4.5;
+
+  function loop() {
+    curX += (targetX - curX) * 0.06;
+    curY += (targetY - curY) * 0.06;
+    stage.style.setProperty('--stage-ry', (REST_RY + curY).toFixed(2) + 'deg');
+    stage.style.setProperty('--stage-rx', (REST_RX + curX).toFixed(2) + 'deg');
+    chips.forEach(chip => {
+      const d = (parseFloat(chip.dataset.depth) || 20) / 100;
+      // Consumed inside the chipFloat keyframes, so the gentle float keeps running
+      chip.style.setProperty('--px', (curY * d * 2.6).toFixed(2) + 'px');
+      chip.style.setProperty('--py', (-curX * d * 2.6).toFixed(2) + 'px');
+    });
+    if (Math.abs(targetX - curX) > 0.01 || Math.abs(targetY - curY) > 0.01) {
+      requestAnimationFrame(loop);
+    } else {
+      running = false;
+    }
+  }
+
+  function kick() {
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+
+  hero.addEventListener('mousemove', (e) => {
+    const r = hero.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width - 0.5;
+    const ny = (e.clientY - r.top) / r.height - 0.5;
+    targetY = Math.max(-MAX, Math.min(MAX, nx * MAX * 2));
+    targetX = Math.max(-MAX, Math.min(MAX, -ny * MAX * 1.4));
+    stage.style.transition = 'none';
+    kick();
+  }, { passive: true });
+
+  hero.addEventListener('mouseleave', () => {
+    targetX = 0; targetY = 0;
+    stage.style.transition = 'transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)';
+    kick();
+  });
+
+  kick();
+}
+
+// ==========================================================================
+// SUBTLE CARD TILT — max ~3.5deg, desktop pointer only
+// ==========================================================================
+function initCardTilt() {
+  if (prefersReducedMotion() || window.innerWidth < 1025) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  const MAX_TILT = 3.5;
+  document.querySelectorAll('.card-tilt').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      card.style.setProperty('--tilt-y', (nx * MAX_TILT * 2).toFixed(2) + 'deg');
+      card.style.setProperty('--tilt-x', (-ny * MAX_TILT * 2).toFixed(2) + 'deg');
+    }, { passive: true });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.setProperty('--tilt-y', '0deg');
+      card.style.setProperty('--tilt-x', '0deg');
+    });
+  });
+}
+
+// ==========================================================================
+// SUNLIT POLLEN MOTES IN THE HERO
+// ==========================================================================
+function initHeroPollen() {
+  const holder = document.getElementById('heroPollen');
+  if (!holder) return;
+  if (prefersReducedMotion() || window.innerWidth < 769) return;
+
+  const count = 16;
+  for (let i = 0; i < count; i++) {
+    const mote = document.createElement('span');
+    mote.className = 'pollen-mote';
+    const size = 2 + Math.random() * 4;
+    mote.style.width = size + 'px';
+    mote.style.height = size + 'px';
+    mote.style.left = (Math.random() * 100) + '%';
+    mote.style.setProperty('--mx', (Math.random() * 120 - 60).toFixed(0) + 'px');
+    mote.style.setProperty('--mrise', (55 + Math.random() * 45) + 'vh');
+    mote.style.animationDuration = (16 + Math.random() * 16).toFixed(1) + 's';
+    mote.style.animationDelay = (Math.random() * 18).toFixed(1) + 's';
+    holder.appendChild(mote);
+  }
+}
+
+// ==========================================================================
+// CHARTS FADE IN GENTLY WHEN THEY COME INTO VIEW
+// ==========================================================================
+function initChartEntrance() {
+  const wraps = document.querySelectorAll('.chart-container-wrap');
+  if (!wraps.length || !('IntersectionObserver' in window)) return;
+  if (prefersReducedMotion()) return;
+
+  wraps.forEach(w => {
+    w.style.opacity = '0';
+    w.style.transform = 'translateY(14px)';
+    w.style.transition = 'opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1)';
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  wraps.forEach(w => io.observe(w));
+}
+
+// ==========================================================================
 // DOM INITIALIZATION
+// ==========================================================================
 window.addEventListener('DOMContentLoaded', () => {
   initPriceChart();
   initYieldChart();
@@ -818,4 +1244,17 @@ window.addEventListener('DOMContentLoaded', () => {
   
   // Initialize Scroll & Reveal
   initScrollInteractions();
+
+  // Premium Visual Enhancements
+  initFloatingNature();
+  initParallaxScroll();
+  initEnhancedReveal();
+  enhanceScanner();
+  initScrollProgress();
+
+  // 3D Depth Layer
+  initHero3D();
+  initCardTilt();
+  initHeroPollen();
+  initChartEntrance();
 });

@@ -19,6 +19,15 @@
 </head>
 <body id="home">
 
+  <!-- Ambient Organic Background Blobs (Living Farm Atmosphere) -->
+  <div class="organic-blob organic-blob-1" aria-hidden="true"></div>
+  <div class="organic-blob organic-blob-2" aria-hidden="true"></div>
+  <div class="organic-blob organic-blob-3" aria-hidden="true"></div>
+  <div class="organic-blob organic-blob-4" aria-hidden="true"></div>
+
+  <!-- Floating Nature Leaves Container (JS-Driven) -->
+  <div class="floating-nature-container" id="floatingNature" aria-hidden="true"></div>
+
   <!-- ==========================================================================
        NAVBAR (STICKY, BLURRED ON SCROLL)
        ========================================================================== -->
@@ -71,13 +80,16 @@
   <header class="hero-section" id="hero">
     <div class="hero-bg-photo"></div>
     <div class="hero-overlay"></div>
+    <div class="hero-horizon" aria-hidden="true"></div>
     <div class="hero-sun-glow"></div>
+    <div class="hero-sun-rays" aria-hidden="true"></div>
+    <div class="hero-pollen" id="heroPollen" aria-hidden="true"></div>
     <div class="hero-floating-leaf leaf-1">🌿</div>
     <div class="hero-floating-leaf leaf-2">🌱</div>
     <div class="hero-floating-leaf leaf-3">🍃</div>
 
     <div class="hero-container">
-      <div>
+      <div class="hero-copy-layer">
         <div class="hero-badge-pill">
           <span class="badge-dot"></span>
           <span>Smart India Hackathon • Made for Indian Farmers</span>
@@ -111,8 +123,33 @@
         </div>
       </div>
 
-      <!-- Hero Floating Live Farm Cards -->
-      <div class="hero-floating-card-wrap">
+      <!-- Hero Floating Live Farm Cards (Layered 3D Stage) -->
+      <div class="hero-floating-card-wrap hero-3d-stage" id="hero3d">
+        <!-- Floating depth cards -->
+        <div class="hero-float-chip chip-health" data-depth="34">
+          <span class="hfc-icon">🌱</span>
+          <div>
+            <div class="hfc-label">Crop Health</div>
+            <div class="hfc-value">82 / 100</div>
+          </div>
+        </div>
+
+        <div class="hero-float-chip chip-weather" data-depth="58">
+          <span class="hfc-icon">🌧</span>
+          <div>
+            <div class="hfc-label">Weather</div>
+            <div class="hfc-value">Rain tomorrow</div>
+          </div>
+        </div>
+
+        <div class="hero-float-chip chip-market" data-depth="22">
+          <span class="hfc-icon">📈</span>
+          <div>
+            <div class="hfc-label">Market</div>
+            <div class="hfc-value">Prices rising</div>
+          </div>
+        </div>
+
         <div class="hero-telemetry-card">
           <div class="telemetry-header">
             <div class="telemetry-title">
@@ -163,11 +200,11 @@
           <span>🌾 Your Farm Today</span>
         </div>
         <div class="overview-sub">
-          Everything you need to know in 5 seconds • Demo Data
+          One look tells you how your farm is doing right now • Demo data
         </div>
       </div>
 
-      <div class="farm-today-grid">
+      <div class="farm-today-grid reveal-stagger">
         <!-- 1. Crop Health -->
         <div class="farm-today-card">
           <div class="ft-top">🌱 Crop Health</div>
@@ -214,7 +251,7 @@
     <!-- ==========================================================================
          2. "WHAT NEEDS ATTENTION" (ACTIONABLE RISK HUB)
          ========================================================================== -->
-    <section class="section-anchor" id="risk-center">
+    <section class="section-anchor section-bg-dark-green" id="risk-center">
       <div class="section-head">
         <div class="section-title-wrap">
           <h2>
@@ -228,7 +265,7 @@
         <span class="section-tag">Daily Safety Check</span>
       </div>
 
-      <div class="risk-center-grid">
+      <div class="risk-center-grid reveal-stagger">
         <!-- 1. Disease Risk -->
         <div class="risk-card high-threat">
           <div>
@@ -334,7 +371,7 @@
     <!-- ==========================================================================
          3. "CHECK YOUR CROP" & "COULD YOUR CROP GET SICK SOON?" (7-DAY RISK)
          ========================================================================== -->
-    <section class="section-anchor" id="disease">
+    <section class="section-anchor section-bg-field" id="disease">
       <div class="section-head">
         <div class="section-title-wrap">
           <h2>
@@ -343,15 +380,48 @@
             </svg>
             Check Your Crop &amp; 7-Day Early Warning
           </h2>
-          <p>Detect disease, predict risk of spread, and take simple action early | Detect → Predict → Explain → Act</p>
+          <p>Take one photo, see what is wrong, and know what to do | फोटो से फसल की जांच</p>
         </div>
         <span class="section-tag">AI Crop Scanner</span>
+      </div>
+
+      <!-- How the crop check works: visual product story -->
+      <div class="crop-flow-strip reveal-stagger" aria-label="How the crop check works">
+        <div class="crop-flow-step">
+          <span class="cfs-icon">📷</span>
+          <span class="cfs-name">Crop photo</span>
+          <span class="cfs-note">You upload</span>
+        </div>
+        <span class="crop-flow-arrow" aria-hidden="true">→</span>
+        <div class="crop-flow-step">
+          <span class="cfs-icon">🔍</span>
+          <span class="cfs-name">AI check</span>
+          <span class="cfs-note">Few seconds</span>
+        </div>
+        <span class="crop-flow-arrow" aria-hidden="true">→</span>
+        <div class="crop-flow-step">
+          <span class="cfs-icon">🍂</span>
+          <span class="cfs-name">Health result</span>
+          <span class="cfs-note">Sick or healthy</span>
+        </div>
+        <span class="crop-flow-arrow" aria-hidden="true">→</span>
+        <div class="crop-flow-step">
+          <span class="cfs-icon">📈</span>
+          <span class="cfs-name">7-day risk</span>
+          <span class="cfs-note">What may come</span>
+        </div>
+        <span class="crop-flow-arrow" aria-hidden="true">→</span>
+        <div class="crop-flow-step cfs-final">
+          <span class="cfs-icon">✅</span>
+          <span class="cfs-name">What to do</span>
+          <span class="cfs-note">In simple words</span>
+        </div>
       </div>
 
       <div class="grid-12">
         <!-- Scanner Card -->
         <div class="col-6">
-          <div class="card-ui">
+          <div class="card-ui card-tilt card-scanner">
             <div class="card-ui-header">
               <div class="card-ui-title">
                 <div class="card-icon ci-green">
@@ -395,23 +465,27 @@
 
             <!-- Disease Result Output -->
             <div class="disease-result" id="disRes">
-              <div class="diagnosis-badge diag-danger" id="dBadge">⚠️ Early Blight • 91% Confidence</div>
+              <div class="diagnosis-badge diag-danger" id="dBadge">⚠️ Early Blight • AI is 91% sure</div>
               <div class="diag-details-box" id="dBox">
                 <!-- Injected via JavaScript -->
               </div>
 
-              <!-- 7-Day Disease Risk Early Warning -->
-              <div class="forecast-risk-panel">
-                <div class="forecast-risk-head">
-                  <div class="fr-title">📈 Could Your Crop Get Sick Soon? (7-Day Risk)</div>
-                  <span style="font-size:0.74rem;color:var(--text-muted)">Predicted risk of disease spreading</span>
+            </div>
+
+            <!-- 7-Day Disease Risk Early Warning (always visible) -->
+            <div class="forecast-risk-panel panel-dark-feature">
+              <div class="forecast-risk-head">
+                <div>
+                  <span class="panel-eyebrow">Know the risk</span>
+                  <div class="fr-title">Could your crop get sick in the next 7 days?</div>
                 </div>
-                <div class="fr-timeline" id="riskTimeline">
-                  <!-- Injected via JavaScript -->
-                </div>
-                <div style="margin-top:10px;font-size:0.8rem;color:var(--forest-800);background:var(--bg-canvas);padding:8px 10px;border-radius:6px;border:1px solid var(--border-subtle)">
-                  <strong>Why is the risk rising?</strong> Rain and high humidity can increase disease risk. Check the crop within 24 hours.
-                </div>
+                <span class="fr-sub">Chance of disease spreading</span>
+              </div>
+              <div class="fr-timeline" id="riskTimeline">
+                <!-- Injected via JavaScript -->
+              </div>
+              <div class="fr-why">
+                <strong>Why is the risk rising?</strong> Rain and high humidity help disease grow. Check your crop within 24 hours.
               </div>
             </div>
           </div>
@@ -419,7 +493,7 @@
 
         <!-- Treatment & Health Score Card -->
         <div class="col-6">
-          <div class="card-ui">
+          <div class="card-ui card-tilt card-treatment">
             <div class="card-ui-header">
               <div class="card-ui-title">
                 <div class="card-icon ci-soil">
@@ -428,8 +502,8 @@
                   </svg>
                 </div>
                 <div>
-                  <h3>Recommended Action &amp; Treatment</h3>
-                  <p>Simple remedies in plain English — certified spray &amp; desi solutions</p>
+                  <h3>What Should I Do?</h3>
+                  <p>Shop medicine and home remedies, written in simple words | आसान इलाज</p>
                 </div>
               </div>
             </div>
@@ -464,7 +538,10 @@
     <!-- ==========================================================================
          4. "WEATHER FOR YOUR FARM" ("How does this affect my farm?")
          ========================================================================== -->
-    <section class="section-anchor" id="weather">
+    <section class="section-anchor section-bg-sky" id="weather">
+      <div class="weather-cloud weather-cloud-1" aria-hidden="true">☁️</div>
+      <div class="weather-cloud weather-cloud-2" aria-hidden="true">⛅</div>
+      <div class="weather-cloud weather-cloud-3" aria-hidden="true">☁️</div>
       <div class="section-head">
         <div class="section-title-wrap">
           <h2>
@@ -475,13 +552,13 @@
           </h2>
           <p>Easy 4-day forecast and simple answers for your daily farm work | आपके खेत का मौसम</p>
         </div>
-        <span class="section-tag">Live Weather Telemetry</span>
+        <span class="section-tag">Updated Now</span>
       </div>
 
       <div class="grid-12">
         <!-- Weather Main Card with Farm Landscape Backdrop -->
         <div class="col-7">
-          <div class="weather-main-card">
+          <div class="weather-main-card card-tilt">
             <div class="weather-photo-bg"></div>
             <div class="weather-content-wrap">
               <div class="wx-top-row">
@@ -514,7 +591,7 @@
               </div>
 
               <!-- 4-Day Forecast -->
-              <div class="forecast-days-grid">
+              <div class="forecast-days-grid reveal-stagger">
                 <div class="forecast-day-card">
                   <div class="fd-name">Mon</div>
                   <div class="fd-icon">☀️</div>
@@ -548,14 +625,14 @@
 
         <!-- Weather Warnings Card -->
         <div class="col-5">
-          <div class="card-ui">
+          <div class="card-ui card-glass">
             <div class="card-ui-header">
               <div class="card-ui-title">
                 <div class="card-icon ci-sky">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                    <line x1="12" x2="12" y1="9" d2="13"/>
-                    <line x1="12" x2="12.01" y1="17" d2="17"/>
+                    <line x1="12" x2="12" y1="9" y2="13"/>
+                    <line x1="12" x2="12.01" y1="17" y2="17"/>
                   </svg>
                 </div>
                 <div>
@@ -596,7 +673,7 @@
     <!-- ==========================================================================
          5. "CROP MARKET" ("Should I sell now?")
          ========================================================================== -->
-    <section class="section-anchor" id="prices">
+    <section class="section-anchor section-bg-warm" id="prices">
       <div class="section-head">
         <div class="section-title-wrap">
           <h2>
@@ -663,7 +740,7 @@
          6. "WHAT SHOULD I DO TODAY?" (PRIORITY TIMELINE)
          ========================================================================== -->
     <section class="section-anchor" id="action-plan">
-      <div class="card-ui">
+      <div class="card-ui card-dark-green card-today-plan">
         <div class="card-ui-header">
           <div class="card-ui-title">
             <div class="card-icon ci-green">
@@ -673,14 +750,15 @@
               </svg>
             </div>
             <div>
-              <h3>What Should I Do Today? (Today's AI Plan)</h3>
-              <p>Simple prioritized steps for your farm today | आज खेत में क्या करें?</p>
+              <span class="panel-eyebrow">What should I do today?</span>
+              <h3>Your 4 jobs for today</h3>
+              <p>Do the red ones first, then the rest | आज खेत में क्या करें?</p>
             </div>
           </div>
-          <span class="section-tag">4 Priority Tasks</span>
+          <span class="section-tag">Tap to tick off</span>
         </div>
 
-        <div class="action-plan-list">
+        <div class="action-plan-list reveal-stagger">
           <!-- Task 1 -->
           <div class="action-plan-item">
             <div class="action-check-box" onclick="toggleAction(this)"></div>
@@ -727,7 +805,7 @@
     <!-- ==========================================================================
          7. "KRISHI COPILOT" (FARMING VOICE ASSISTANT)
          ========================================================================== -->
-    <section class="section-anchor" id="voice">
+    <section class="section-anchor section-bg-deep" id="voice">
       <div class="section-head">
         <div class="section-title-wrap">
           <h2>
@@ -746,7 +824,7 @@
       <div class="grid-12">
         <!-- Voice Assistant Interface Panel -->
         <div class="col-6">
-          <div class="copilot-panel">
+          <div class="copilot-panel card-tilt">
             <div class="copilot-brand-title">Krishi Copilot</div>
             <div class="copilot-brand-sub">कृषि सहायक • आपकी आवाज में मदद</div>
 
@@ -851,14 +929,14 @@
           </h2>
           <p>Simple answers to common questions about your crops, prices, and weather | खेत का हिसाब</p>
         </div>
-        <span class="section-tag">Farm Analytics</span>
+        <span class="section-tag">Simple Charts</span>
       </div>
 
       <!-- 4 Visual Analytics Charts -->
       <div class="grid-12" style="margin-bottom:22px">
         <div class="col-6">
-          <div class="card-ui">
-            <div style="font-family:var(--font-heading);font-weight:800;font-size:1rem;color:var(--forest-900);margin-bottom:12px">
+          <div class="card-ui card-chart">
+            <div class="chart-card-title">
               🌾 Are crops growing well? (Yield in Quintals / Acre)
             </div>
             <div style="position:relative;height:200px">
@@ -868,8 +946,8 @@
         </div>
 
         <div class="col-6">
-          <div class="card-ui">
-            <div style="font-family:var(--font-heading);font-weight:800;font-size:1rem;color:var(--forest-900);margin-bottom:12px">
+          <div class="card-ui card-chart">
+            <div class="chart-card-title">
               💰 Are prices going up? (Local Mandi vs. Direct Online)
             </div>
             <div style="position:relative;height:200px">
@@ -879,8 +957,8 @@
         </div>
 
         <div class="col-6">
-          <div class="card-ui">
-            <div style="font-family:var(--font-heading);font-weight:800;font-size:1rem;color:var(--forest-900);margin-bottom:12px">
+          <div class="card-ui card-chart">
+            <div class="chart-card-title">
               🌡 When does it rain most? (12-Month Rain &amp; Heat)
             </div>
             <div style="position:relative;height:200px">
@@ -890,8 +968,8 @@
         </div>
 
         <div class="col-6">
-          <div class="card-ui">
-            <div style="font-family:var(--font-heading);font-weight:800;font-size:1rem;color:var(--forest-900);margin-bottom:12px">
+          <div class="card-ui card-chart">
+            <div class="chart-card-title">
               🦠 Is disease risk increasing? (Seasonal Pathogen Risk)
             </div>
             <div style="position:relative;height:200px">
@@ -915,7 +993,7 @@
                 </div>
                 <div>
                   <h3>Your Soil Today</h3>
-                  <p>Simple nutrient readings for healthy crop growth</p>
+                  <p>What your soil has enough of, and what it needs</p>
                 </div>
               </div>
             </div>
@@ -1003,7 +1081,7 @@
             </div>
 
             <!-- Visual 4-Stage Nodes -->
-            <div class="stage-calendar-row">
+            <div class="stage-calendar-row reveal-stagger">
               <div class="stage-node">
                 <div class="stage-icon">🌱</div>
                 <div class="stage-title">1. Plant</div>
@@ -1089,7 +1167,7 @@
 
       <!-- Pane 1: Pest Control -->
       <div class="remedy-tab-pane active" id="t-pest">
-        <div class="remedy-card-grid">
+        <div class="remedy-card-grid reveal-stagger">
           <div class="organic-remedy-card">
             <div>
               <div class="orc-title">🧄 Garlic &amp; Chilli Spray</div>
@@ -1166,7 +1244,7 @@
 
       <!-- Pane 2: Fungal Disease -->
       <div class="remedy-tab-pane" id="t-fungal">
-        <div class="remedy-card-grid">
+        <div class="remedy-card-grid reveal-stagger">
           <div class="organic-remedy-card">
             <div>
               <div class="orc-title">🥛 Raw Milk Spray</div>
@@ -1243,7 +1321,7 @@
 
       <!-- Pane 3: Soil Health -->
       <div class="remedy-tab-pane" id="t-soil">
-        <div class="remedy-card-grid">
+        <div class="remedy-card-grid reveal-stagger">
           <div class="organic-remedy-card">
             <div>
               <div class="orc-title">🐛 Vermicompost Liquid Tea</div>
@@ -1320,7 +1398,7 @@
 
       <!-- Pane 4: Growth Boosters -->
       <div class="remedy-tab-pane" id="t-grow">
-        <div class="remedy-card-grid">
+        <div class="remedy-card-grid reveal-stagger">
           <div class="organic-remedy-card">
             <div>
               <div class="orc-title">🌊 Seaweed Extract</div>
